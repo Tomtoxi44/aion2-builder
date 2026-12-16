@@ -118,6 +118,35 @@ static class Market
     /// Toutes les lignes d'une capture en un envoi : une erreur par ligne, null si elle est notée. Un envoi par ligne butait
     /// sur la limite du site (60 appels par minute : « erreur 429 » au-delà de 60 lignes).
     /// </summary>
+    /// <summary>
+    /// Le marché mondial (inter-serveurs) qui va avec le marché choisi : lui-même s'il l'est déjà, sinon celui de ta région
+    /// proposé par le site (« *eu »).
+    /// </summary>
+    public static string WorldOf(MarketData? data, string chosen) =>
+        chosen.StartsWith('*') ? chosen
+        : data?.DefaultMarket is { } d && d.StartsWith('*') ? d
+        : data?.Markets?.FirstOrDefault(m => m.Code.StartsWith('*'))?.Code ?? "*eu";
+
+    /// <summary>
+    /// Note les prix, chacun sur son marché : celui choisi, ou le marché mondial pour une ligne lue sur une capture qui le dit
+    /// (MarketShotLine.World). Résultats dans l'ordre des lignes (null = noté) ; marchés utilisés, pour le dire.
+    /// </summary>
+    public static async Task<(List<string?> Results, List<string> Markets)> AddRouted(string key, MarketData? data, string chosen,
+        IReadOnlyList<(PriceLine Line, bool? World)> lines)
+    {
+        var results = new string?[lines.Count];
+        var world = WorldOf(data, chosen);
+        var used = new List<string>();
+        foreach (var group in lines.Select((l, i) => (l.Line, Index: i, Market: l.World == true ? world : chosen)).GroupBy(x => x.Market))
+        {
+            var list = group.ToList();
+            var res = await AddMany(key, group.Key, list.Select(x => x.Line).ToList());
+            for (var i = 0; i < list.Count; i++) results[list[i].Index] = res[i];
+            used.Add(group.Key);
+        }
+        return (results.ToList(), used);
+    }
+
     public static async Task<List<string?>> AddMany(string key, string market, IReadOnlyList<PriceLine> lines)
     {
         using var http = BugReports.Client(key);
@@ -828,7 +857,7 @@ sealed partial class ScreenViews
                 {
                     Act($"noter {Fmt.Plural(lines.Count, "prix", "prix")}", () => { if (lines.Count > 0) market.SaveShot(lines.ToList(), shown); }, main: true),
                     Act("annuler", () => market.ClearShot()),
-                    T($"sur le marché « {data.Label(shown)} », avec ton pseudo", 11, Tok.Muted).WithMargin(0, 5, 0, 0),
+                    T($"sur le marché « {data.Label(shown)} »{(lines.Any(l => l.World == true) ? $", et « {data.Label(Market.WorldOf(data, shown))} » pour les captures du marché mondial" : "")}, avec ton pseudo", 11, Tok.Muted).WithMargin(0, 5, 0, 0),
                 },
             });
         }

@@ -116,7 +116,7 @@ static class HdvRelay
 
     static async Task<Sent> SendAsync(List<MarketShotLine> read)
     {
-        var lines = read.Where(l => l.Name.Trim().Length > 0 && l.Price > 0).GroupBy(l => Market.Fold(l.Name)).Select(g => g.Last()).ToList();
+        var lines = read.Where(l => l.Name.Trim().Length > 0 && l.Price > 0).GroupBy(l => (Market.Fold(l.Name), l.World)).Select(g => g.Last()).ToList();
         if (lines.Count == 0) return new Sent(0, 0, null, null, []);
         // La clé du Builder, sinon celle du Pet Meter (comme l'écran Prix HdV).
         var keys = new[] { new PetStore().Load().Key, PetStore.PetMeterKey() }.Where(k => k is { Length: > 0 }).Distinct().ToList();
@@ -144,13 +144,15 @@ static class HdvRelay
             if (Market.Find(data.Items, line.Name) is { } item) found.Add((line, item));
             else pending.Add(line);
         // Toutes les lignes en un envoi (une par ligne butait sur la limite du site, 60 appels par minute).
-        var results = found.Count == 0 ? [] : await Market.AddMany(key, market, found.Select(f => new PriceLine(f.Item.Key, f.Item.Name, f.Line.Price)).ToList());
+        // Chaque prix sur son marché : le mondial quand la capture le dit, sinon celui choisi dans le Builder.
+        var (results, used) = found.Count == 0 ? ([], [market])
+            : await Market.AddRouted(key, data, market, found.Select(f => (new PriceLine(f.Item.Key, f.Item.Name, f.Line.Price), f.Line.World)).ToList());
         var done = 0;
         for (var i = 0; i < found.Count; i++)
             if (results[i] is not { } e) done++;
             else { pending.Add(found[i].Line); refused.Add($"{found[i].Item.Name} : {e}"); }
         AddPending(pending);
-        return new Sent(done, pending.Count, data.Label(market), null, refused);
+        return new Sent(done, pending.Count, string.Join(" + ", used.Select(data.Label)), null, refused);
     }
 
     /// <summary>Lignes qui attendent dans l'écran Prix HdV ; null s'il n'y en a pas (ou si le fichier est illisible).</summary>
@@ -175,6 +177,6 @@ static class HdvRelay
     static void AddPending(List<MarketShotLine> lines)
     {
         if (lines.Count == 0) return;
-        SavePending((LoadPending() ?? []).Concat(lines).GroupBy(l => Market.Fold(l.Name)).Select(g => g.Last()).ToList());
+        SavePending((LoadPending() ?? []).Concat(lines).GroupBy(l => (Market.Fold(l.Name), l.World)).Select(g => g.Last()).ToList());
     }
 }

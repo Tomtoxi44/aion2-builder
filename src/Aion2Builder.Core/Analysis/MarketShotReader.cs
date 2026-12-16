@@ -10,7 +10,12 @@ namespace Aion2Builder.Analysis;
 /// Listings annonces lues. Grade : rang du jeu lu à la couleur du nom (« Rare » pour un nom vert), null si la couleur manque.
 /// </summary>
 /// <param name="GradeChosen">Rang choisi à la main dans le Builder (la couleur lue se trompe parfois) : il l'emporte, pour tous.</param>
-public sealed record MarketShotLine(string Name, int? Listings, long Price, bool Lowest = false, string? Grade = null, bool GradeChosen = false);
+/// <param name="World">
+/// true : la capture dit en toutes lettres qu'elle montre le marché mondial (inter-serveurs) : le prix y part, quel que soit le
+/// marché choisi dans le Builder. null : rien ne le dit, le prix part vers le marché choisi.
+/// </param>
+public sealed record MarketShotLine(string Name, int? Listings, long Price, bool Lowest = false, string? Grade = null, bool GradeChosen = false,
+    bool? World = null);
 
 /// <summary>
 /// Lit une capture de la fenêtre Marché du jeu, reconnue par l'OCR de Windows. Deux vues :
@@ -28,6 +33,9 @@ public sealed record MarketShotLine(string Name, int? Listings, long Price, bool
 public static class MarketShotReader
 {
     static readonly string[] Titles = ["objet", "grade", "liste", "prix", "temps"];
+
+    /// <summary>Mots d'un titre de colonne qui disent « marché mondial » (« Prix de vente mondial ») : seuls ces mots-là comptent.</summary>
+    static readonly string[] WorldWords = ["mondial", "mondiale", "monde", "interserveur", "interserveurs"];
 
     /// <summary>Pourquoi une capture est refusée : la ligne des titres des colonnes n'y est pas (ou illisible).</summary>
     public const string NoTitles = "je ne vois pas les titres des colonnes (Objet, Prix de vente…). Refais la capture en gardant la ligne des titres au-dessus des objets.";
@@ -60,6 +68,8 @@ public static class MarketShotReader
         var price = numeric.FirstOrDefault(t => t.Key == "prix");  // le premier « Prix » : par unité (annonces) ou du serveur
         if (price.Key is null) return [];
         problem = null;
+        // Marché mondial : seulement si un titre de colonne le dit ; sinon, le marché choisi dans le Builder.
+        bool? world = header.Any(w => WorldWords.Contains(Fold(w.Text))) ? true : null;
         var count = numeric.FirstOrDefault(t => t.Key == "liste");
         // Les nombres commencent un peu avant leur titre (icône des Kinah) ; le nom est bien plus à gauche.
         var nameEnd = numeric.Min(t => t.Left) - height * 3;
@@ -109,10 +119,10 @@ public static class MarketShotReader
             read.Add((named.Name, listings, row.Value.Value, NameGrade(named.NameWords)));
         }
         if (count.Key is not null || numeric.All(t => t.Key != "temps"))
-            return read.Select(r => new MarketShotLine(r.Name, r.Count, r.Price, Grade: r.Grade)).ToList();
+            return read.Select(r => new MarketShotLine(r.Name, r.Count, r.Price, Grade: r.Grade, World: world)).ToList();
         // Annonces d'un objet : une ligne par annonce ; le prix unitaire le plus bas, et combien d'annonces sont lues.
         return read.GroupBy(r => Fold(r.Name)).Select(g => new MarketShotLine(g.First().Name, g.Count(), g.Min(r => r.Price), Lowest: true,
-            Grade: g.Select(r => r.Grade).OfType<string>().GroupBy(x => x).MaxBy(x => x.Count())?.Key)).ToList();
+            Grade: g.Select(r => r.Grade).OfType<string>().GroupBy(x => x).MaxBy(x => x.Count())?.Key, World: world)).ToList();
     }
 
     /// <summary>Le rang le plus vu parmi les mots du nom (un mot coupé ou mal lu ne l'emporte pas).</summary>

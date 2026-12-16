@@ -2297,7 +2297,7 @@ public sealed class MainWindow : Window
         if (stamp == pendingStamp) return;
         pendingStamp = stamp;
         if (HdvRelay.LoadPending() is not { Count: > 0 } waiting) return;
-        marketShot = (marketShot ?? []).Concat(waiting).GroupBy(l => Market.Fold(l.Name)).Select(g => g.Last()).ToList();
+        marketShot = (marketShot ?? []).Concat(waiting).GroupBy(l => (Market.Fold(l.Name), l.World)).Select(g => g.Last()).ToList();
         marketShotStatus = $"{Fmt.Plural(marketShot.Count, "ligne lue attend", "lignes lues attendent")} d'être notée{(marketShot.Count > 1 ? "s" : "")} " +
                            "(relevé du Pet Meter ou capture pas encore notée) : vérifie les noms marqués « nouveau », puis « noter ».";
     }
@@ -2414,7 +2414,7 @@ public sealed class MainWindow : Window
                 if (problem is not null) refused++;
             }
             // Un même objet sur deux captures : la dernière lecture l'emporte ; les lignes qui attendaient déjà restent.
-            marketShot = (marketShot ?? []).Concat(lines).GroupBy(l => Market.Fold(l.Name)).Select(g => g.Last()).ToList();
+            marketShot = (marketShot ?? []).Concat(lines).GroupBy(l => (Market.Fold(l.Name), l.World)).Select(g => g.Last()).ToList();
             marketShotStatus = refused > 0
                 ? (paths.Count == 1 ? "Capture refusée : " : $"{Fmt.Plural(refused, "capture refusée", "captures refusées")} sur {paths.Count} : ") + MarketShotReader.NoTitles
                 : lines.Count == 0
@@ -2440,7 +2440,7 @@ public sealed class MainWindow : Window
             ? new PriceLine(item.Key, item.Name, line.Price) : new PriceLine(null, line.Name, line.Price, line.Grade)).ToList();
         marketShotStatus = $"Envoi de {Fmt.Plural(lines.Count, "prix", "prix")} à Aion 2 Todo…";
         Render();
-        var results = await Market.AddMany(key, marketCode, send);
+        var (results, _) = await Market.AddRouted(key, market, marketCode, send.Select((p, i) => (p, lines[i].World)).ToList());
         var errors = new List<string>();
         var failed = new List<MarketShotLine>();  // gardées à l'écran pour être corrigées ou renvoyées ; les autres sont notées
         for (var i = 0; i < lines.Count; i++)
