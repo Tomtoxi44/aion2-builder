@@ -431,6 +431,38 @@ static class Market
     }
 
     /// <summary>Texte comparable : minuscules, sans accents, espaces simples (« Aria Fraîche » = « aria fraiche »).</summary>
+    /// <summary>
+    /// L'objet de la liste qui porte ce nom lu sur une capture : même nom (Fold), sinon un nom presque identique (une seule
+    /// lettre de différence, nom de 8 lettres au moins, un seul candidat) : « Minerai d'orichalque pur » mal lu « Minerai
+    /// d'orichalgue pur » retrouve son objet au lieu d'entrer en double dans la liste de tous (proposition #67).
+    /// </summary>
+    public static MarketItem? Find(IEnumerable<MarketItem> items, string? name)
+    {
+        var folded = Fold(name);
+        if (folded.Length == 0) return null;
+        var list = items as IReadOnlyCollection<MarketItem> ?? items.ToList();
+        if (list.FirstOrDefault(i => Fold(i.Name) == folded) is { } same) return same;
+        if (folded.Length < 8) return null;
+        var near = list.Where(i => Fold(i.Name) is var f && Math.Abs(f.Length - folded.Length) <= 1 && OneEdit(f, folded)).Take(2).ToList();
+        return near.Count == 1 ? near[0] : null;
+    }
+
+    /// <summary>Une seule lettre changée, ajoutée ou retirée.</summary>
+    static bool OneEdit(string a, string b)
+    {
+        if (a == b) return false;
+        if (a.Length > b.Length) (a, b) = (b, a);
+        int i = 0, j = 0, edits = 0;
+        while (i < a.Length && j < b.Length)
+        {
+            if (a[i] == b[j]) { i++; j++; continue; }
+            if (++edits > 1) return false;
+            if (a.Length == b.Length) i++;
+            j++;
+        }
+        return edits + (b.Length - j) + (a.Length - i) <= 1;
+    }
+
     public static string Fold(string? s)
     {
         // Apostrophes : ’ ‘ ` valent ', et l'espace qui suit est ignoré (« d' Yggdrasil » lu sur une capture = « d'Yggdrasil »).
@@ -715,7 +747,7 @@ sealed partial class ScreenViews
         if (market.ShotStatus is { } st) body.Children.Add(T(st, 12, st.StartsWith("Lecture") ? Tok.Muted : Tok.Warn, wrap: true));
         if (market.Shot is { Count: > 0 } lines)
         {
-            MarketItem? Known(string name) => data.Items.FirstOrDefault(x => Market.Fold(x.Name) == Market.Fold(name)) ?? Market.ReferenceOf(name);
+            MarketItem? Known(string name) => Market.Find(data.Items, name) ?? Market.ReferenceOf(name);
             const string cols = "*,150,150,70,34";
             var table = new StackPanel { Spacing = 2, Children = { TableHeader(cols, "Objet (corrige si besoin)", "Prix unitaire", "Sur la capture", "", "") } };
             for (var i = 0; i < lines.Count; i++)

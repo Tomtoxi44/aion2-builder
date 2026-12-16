@@ -2436,7 +2436,7 @@ public sealed class MainWindow : Window
         if (AccountKey() is not { } key) { marketShotStatus = "Il faut ta clé Aion 2 Todo (écran Familiers)."; Render(); return; }
         var items = market?.Items ?? [];
         // Un objet pas encore dans la liste entre avec le rang lu à la couleur de son nom (sinon il resterait sans couleur).
-        var send = lines.Select(line => items.FirstOrDefault(i => Market.Fold(i.Name) == Market.Fold(line.Name)) is { } item
+        var send = lines.Select(line => Market.Find(items, line.Name) is { } item
             ? new PriceLine(item.Key, item.Name, line.Price) : new PriceLine(null, line.Name, line.Price, line.Grade)).ToList();
         marketShotStatus = $"Envoi de {Fmt.Plural(lines.Count, "prix", "prix")} à Aion 2 Todo…";
         Render();

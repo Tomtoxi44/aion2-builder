@@ -162,7 +162,8 @@ public static class MarketShotReader
     public static string CleanName(string name)
     {
         var tokens = name.Split(' ', StringSplitOptions.RemoveEmptyEntries).ToList();
-        while (tokens.Count > 1 && (tokens[0].Length == 1 || !tokens[0].Any(char.IsLetter))) tokens.RemoveAt(0);
+        // Débris de l'icône devant le nom : un caractère seul, sans lettre, ou fermé par « ) » sans « ( » (« VU) Fruit frais »).
+        while (tokens.Count > 1 && (tokens[0].Length == 1 || !tokens[0].Any(char.IsLetter) || tokens[0].EndsWith(')') && !tokens[0].Contains('('))) tokens.RemoveAt(0);
         while (tokens.Count > 1 && !tokens[^1].Any(char.IsLetterOrDigit) && !tokens[^1].Any(c => c is '.' or '…')) tokens.RemoveAt(tokens.Count - 1);
         var text = string.Join(' ', tokens);
         var start = 0;

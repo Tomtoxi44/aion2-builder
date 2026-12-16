@@ -141,7 +141,7 @@ static class HdvRelay
         var found = new List<(MarketShotLine Line, MarketItem Item)>();
         foreach (var line in lines)
             // Nom inconnu : peut-être mal lu ; il attend dans le Builder plutôt que d'entrer dans la liste de tous sous ce nom.
-            if (data.Items.FirstOrDefault(i => Market.Fold(i.Name) == Market.Fold(line.Name)) is { } item) found.Add((line, item));
+            if (Market.Find(data.Items, line.Name) is { } item) found.Add((line, item));
             else pending.Add(line);
         // Toutes les lignes en un envoi (une par ligne butait sur la limite du site, 60 appels par minute).
         var results = found.Count == 0 ? [] : await Market.AddMany(key, market, found.Select(f => new PriceLine(f.Item.Key, f.Item.Name, f.Line.Price)).ToList());
