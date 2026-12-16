@@ -1256,10 +1256,623 @@
       ]
     },
     {
-      "code": "BRAWLER", "name": "Pugiliste", "aliases": ["Brawler"], "role": "dps",
-      "coreSkills": { "PvE": [], "PvP": [] },
-      "notes": ["Nouvelle classe de la saison 2 (16/12), aux gantelets. Pas encore de guide : le Builder fait une analyse générique de DPS au corps à corps. Les compétences (12 actives, 10 passives, 13 stigmas) viennent de la fiche officielle ; leurs recharges et leurs dégâts ne sont pas encore connus, et leur priorité est à valider. Le relevé du jeudi des meilleurs Pugilistes donnera les premiers repères (niveaux des passifs, cases Daevanion, stats)."],
-      "skillsSource": "Fiche officielle (aion2.plaync.com), 16/12/2026 : noms et types seulement."
+      "code": "BRAWLER",
+      "name": "Pugiliste",
+      "aliases": [
+        "Brawler"
+      ],
+      "role": "dps",
+      "weightOverrides": {
+        "PvE": {
+          "Attack": 1,
+          "DamageBoost": 1,
+          "Critical": 0.9,
+          "CooldownReduction": 0.9,
+          "CombatSpeed": 0.85,
+          "PowerfulHit": 0.85,
+          "FrontAttack": 0.8,
+          "WeaponDamageBoost": 0.85,
+          "CriticalDamage": 0.85,
+          "Accuracy": 0.8,
+          "BackAttack": 0.05,
+          "Block": 0.35,
+          "HP": 0.45,
+          "MP": 0.2,
+          "MPRegen": 0.05
+        },
+        "PvP": {
+          "Accuracy": 0.9,
+          "StatusResist": 0.85,
+          "HP": 0.9,
+          "Critical": 0.8,
+          "PowerfulHit": 0.8,
+          "Block": 0.4,
+          "MP": 0.3
+        }
+      },
+      "coreSkills": {
+        "PvE": [],
+        "PvP": []
+      },
+      "notes": [
+        "Corps à corps de face, aux gantelets : tout passe par le Déchaînement. Monte à 100 de rage (Frappe successive, Poing explosif, Blocage ciblé, Fureur), lance Déchaînement et garde-le allumé : Poing explosif rend la rage que le Déchaînement consomme. Hors Déchaînement, tes dégâts sont faibles.",
+        "Stats : ATQ, Boost de DGT et CRIT d'abord (Poing enchaîné part sur un critique hors Déchaînement), puis réduction de recharge et VIT de combat (les Coréens visent 42 % de réduction et 117 % de VIT de combat), Coup puissant et Boost de DGT d'arme. Reste de face : Domination et Percée frontale ne comptent que de face, l'attaque dans le dos ne sert à rien. Les PM se changent en PV (Conversion mentale).",
+        "Au niveau 45 sur Global : 203 points de compétence montent 9 compétences sur 22 au niveau 10, et 29 points de stigma un seul stigma au niveau 13 : monte d'abord Coup de pied volant, Déchaînement, Poing enchaîné, Poing explosif et Coup ascendant, Domination et Boost du déchaînement, puis Fureur en stigma.",
+        "Stigmas JcE (5 emplacements) : Fureur, Clone, Fracture, Blocage ciblé, puis Entaille déferlante ou Pleine puissance. JcJ : Fureur, Clone, Blocage sanguin, Imparable, Blocage ciblé.",
+        "Daevanion (meilleurs Pugilistes coréens) : niveaux de Domination, Boost du déchaînement, Percée frontale, Maintien de la ligne et Conversion mentale sur les cases de passifs ; un niveau sur chaque active ; ATQ, CRIT, VIT de combat et réduction de recharge sur les cases de stats.",
+        "La Corée a retravaillé la classe le 11/11 (Coup ascendant à 10 s, « esprit combatif » après Coup de pied balayé, Coup puissant au sol ou Déchaînement) : ce n'est pas dans les fichiers du jeu Global du 11/11 ; à revoir si les notes Global le reprennent."
+      ],
+      "skillsSource": "Pugiliste, 16/12/2026 : noms et types de la fiche officielle ; recharges et % d'ATQ d'aion2data.com (https://aion2data.com/classes/brawler, fichiers du jeu Global) ; ordre des compétences, stigmas et Daevanion des 50 meilleurs Pugilistes coréens (shugo.gg, 16/11) ; rotation, stats visées et mécaniques du guide coréen d'aion2.run (sources Inven, arca.live, aion2tool). Version coréenne (niveau 55, 9 stigmas) : priorités à valider sur Global avec le relevé du jeudi.",
+      "skills": [
+        {
+          "name": "Coup de pied volant",
+          "kind": "Active",
+          "role": "Clic droit, boucle de Déchaînement",
+          "priority": {
+            "PvE": 1,
+            "PvP": 0.8
+          },
+          "target": {
+            "PvE": 10,
+            "PvP": 8
+          },
+          "why": "3 × 75 % d'ATQ sur 4 cibles sans recharge. En Corée, chaque coup en Déchaînement réduit la recharge de Poing enchaîné : la compétence la plus montée par les 50 meilleurs Pugilistes."
+        },
+        {
+          "name": "Déchaînement",
+          "kind": "Active",
+          "role": "Cœur de la classe",
+          "priority": {
+            "PvE": 1,
+            "PvP": 1
+          },
+          "target": {
+            "PvE": 10,
+            "PvP": 10
+          },
+          "why": "Il faut 100 de rage : en Déchaînement, Poing explosif et Coup ascendant partent chargés au maximum, Poing enchaîné ne demande plus de critique, et Boost du déchaînement passe à l'ATQ. Recharge 10 s, rage consommée chaque seconde."
+        },
+        {
+          "name": "Poing enchaîné",
+          "kind": "Active",
+          "role": "Deuxième source de dégâts",
+          "priority": {
+            "PvE": 0.95,
+            "PvP": 0.8
+          },
+          "target": {
+            "PvE": 10,
+            "PvP": 8
+          },
+          "why": "165 % d'ATQ sur 4 cibles toutes les 10 s ; hors Déchaînement, seulement après un coup critique."
+        },
+        {
+          "name": "Poing explosif",
+          "kind": "Active",
+          "role": "Dégâts + rage",
+          "priority": {
+            "PvE": 0.95,
+            "PvP": 0.85
+          },
+          "target": {
+            "PvE": 10,
+            "PvP": 8
+          },
+          "why": "135 à 405 % d'ATQ sur 4 cibles (3 niveaux de charge, chargé d'office en Déchaînement) et 100 à 300 de rage : ce qui garde le Déchaînement allumé."
+        },
+        {
+          "name": "Coup ascendant",
+          "kind": "Active",
+          "role": "Plus gros coup",
+          "priority": {
+            "PvE": 0.9,
+            "PvP": 0.9
+          },
+          "target": {
+            "PvE": 10,
+            "PvP": 10
+          },
+          "why": "180 à 540 % d'ATQ sur 4 cibles toutes les 30 s, renversement en l'air (sur les monstres) à pleine charge. Au niveau 20 chez tous les meilleurs Pugilistes coréens."
+        },
+        {
+          "name": "Frappe successive",
+          "kind": "Active",
+          "role": "Clic gauche, rage hors Déchaînement",
+          "priority": {
+            "PvE": 0.7,
+            "PvP": 0.5
+          },
+          "target": {
+            "PvE": 8,
+            "PvP": 5
+          },
+          "why": "3 × 45,6 % d'ATQ sur 4 cibles et 10 de rage par coup : pour monter à 100 de rage avant le Déchaînement."
+        },
+        {
+          "name": "Coup puissant au sol",
+          "kind": "Active",
+          "role": "Étourdissement de zone",
+          "priority": {
+            "PvE": 0.6,
+            "PvP": 0.9
+          },
+          "target": {
+            "PvE": 8,
+            "PvP": 10
+          },
+          "why": "150 % d'ATQ sur 4 cibles toutes les 15 s, étourdissement (sûr sur les monstres)."
+        },
+        {
+          "name": "Rafale du typhon",
+          "kind": "Active",
+          "role": "Cible déséquilibrée",
+          "priority": {
+            "PvE": 0.5,
+            "PvP": 0.2
+          },
+          "target": {
+            "PvE": 6,
+            "PvP": 1
+          },
+          "why": "4 × 82,5 % d'ATQ, seulement sur une cible déséquilibrée : pendant la phase de déséquilibre d'un boss."
+        },
+        {
+          "name": "Tourbillon",
+          "kind": "Active",
+          "role": "Rapprochement",
+          "priority": {
+            "PvE": 0.45,
+            "PvP": 0.85
+          },
+          "target": {
+            "PvE": 6,
+            "PvP": 10
+          },
+          "why": "Ruée à 20 m, 100 % d'ATQ : revenir au contact. En JcJ, la plongée sur une cible."
+        },
+        {
+          "name": "Plaquage à l'épaule",
+          "kind": "Active",
+          "role": "Retour au contact",
+          "priority": {
+            "PvE": 0.35,
+            "PvP": 0.7
+          },
+          "target": {
+            "PvE": 4,
+            "PvP": 8
+          },
+          "why": "Ruée à 10 m après une esquive ou en vol, 105 % d'ATQ et 50 de rage."
+        },
+        {
+          "name": "Coup de pied balayé",
+          "kind": "Active",
+          "role": "Après un Blocage",
+          "priority": {
+            "PvE": 0.4,
+            "PvP": 0.5
+          },
+          "target": {
+            "PvE": 4,
+            "PvP": 5
+          },
+          "why": "2 × 300 % d'ATQ, seulement après un Blocage (Blocage ciblé) : fort, mais il faut une attaque du boss à bloquer."
+        },
+        {
+          "name": "Dissipation de choc",
+          "kind": "Active",
+          "role": "Sortie de contrôle",
+          "priority": {
+            "PvE": 0.3,
+            "PvP": 1
+          },
+          "target": {
+            "PvE": 4,
+            "PvP": 10
+          },
+          "why": "Retire étourdissement, renversement, envol, saisie, gel et peur, puis Ténacité 5 s."
+        },
+        {
+          "name": "Domination",
+          "kind": "Passive",
+          "role": "Passif n° 1",
+          "priority": {
+            "PvE": 1,
+            "PvP": 0.9
+          },
+          "target": {
+            "PvE": 10,
+            "PvP": 10
+          },
+          "why": "Boost de DGT d'attaque frontale et Boost de DGT JcE +7,5 % (JcJ +3,75 %) au niveau 10 : le passif le plus monté en Corée."
+        },
+        {
+          "name": "Boost du déchaînement",
+          "kind": "Passive",
+          "role": "Passif n° 2",
+          "priority": {
+            "PvE": 0.95,
+            "PvP": 0.85
+          },
+          "target": {
+            "PvE": 10,
+            "PvP": 10
+          },
+          "why": "ATQ +4,2 % hors Déchaînement, +7 % en Déchaînement (et la DÉF à l'inverse)."
+        },
+        {
+          "name": "Coup de choc",
+          "kind": "Passive",
+          "role": "Dégâts",
+          "priority": {
+            "PvE": 0.8,
+            "PvP": 0.8
+          },
+          "target": {
+            "PvE": 8,
+            "PvP": 8
+          },
+          "why": "Chance d'effet de choc +22 % et Double +3 % au niveau 10."
+        },
+        {
+          "name": "Rage colossale",
+          "kind": "Passive",
+          "role": "Durée du Déchaînement",
+          "priority": {
+            "PvE": 0.75,
+            "PvP": 0.6
+          },
+          "target": {
+            "PvE": 8,
+            "PvP": 5
+          },
+          "why": "Rage max +250 et consommation ralentie (91 par seconde au niveau 10) : indispensable tant que ta réduction de recharge est basse."
+        },
+        {
+          "name": "Percée frontale",
+          "kind": "Passive",
+          "role": "Précision et CRIT",
+          "priority": {
+            "PvE": 0.65,
+            "PvP": 0.6
+          },
+          "target": {
+            "PvE": 6,
+            "PvP": 6
+          },
+          "why": "Précision +100, CRIT +190 et 25 % de chance de dégâts en plus de face : le seul passif de CRIT, qui sert aussi à Poing enchaîné."
+        },
+        {
+          "name": "Conversion mentale",
+          "kind": "Passive",
+          "role": "PV",
+          "priority": {
+            "PvE": 0.5,
+            "PvP": 0.8
+          },
+          "target": {
+            "PvE": 4,
+            "PvP": 8
+          },
+          "why": "Le Pugiliste n'utilise pas de PM : 95 % des PM max deviennent des PV."
+        },
+        {
+          "name": "Allègement",
+          "kind": "Passive",
+          "role": "Début de combat",
+          "priority": {
+            "PvE": 0.35,
+            "PvP": 0.3
+          },
+          "target": {
+            "PvE": 2,
+            "PvP": 2
+          },
+          "why": "30 % d'ATQ en plus sur une cible à plus de 50 % de PV."
+        },
+        {
+          "name": "Maintien de la ligne",
+          "kind": "Passive",
+          "role": "Blocage, survie",
+          "priority": {
+            "PvE": 0.3,
+            "PvP": 0.6
+          },
+          "target": {
+            "PvE": 2,
+            "PvP": 6
+          },
+          "why": "Blocage +200 et 50 % de chance de rendre 15 % des dégâts reçus."
+        },
+        {
+          "name": "Coup d'impact",
+          "kind": "Passive",
+          "role": "Cible sous contrôle",
+          "priority": {
+            "PvE": 0.25,
+            "PvP": 0.5
+          },
+          "target": {
+            "PvE": 1,
+            "PvP": 4
+          },
+          "why": "45 % d'ATQ en plus sur une cible déséquilibrée ou sous effet de choc."
+        },
+        {
+          "name": "Pacte de revitalisation",
+          "kind": "Passive",
+          "role": "JcJ",
+          "priority": {
+            "PvE": 0.2,
+            "PvP": 0.85
+          },
+          "target": {
+            "PvE": 1,
+            "PvP": 8
+          },
+          "why": "RÉS aux altérations d'état +35 %, et 44 % des PV rendus sous 10 % de PV."
+        },
+        {
+          "name": "Fureur",
+          "kind": "Stigma",
+          "role": "Rage + burst",
+          "priority": {
+            "PvE": 1,
+            "PvP": 1
+          },
+          "target": {
+            "PvE": 10,
+            "PvP": 10
+          },
+          "why": "Rend 90 % de la rage et Boost de DGT JcE +20 % (JcJ +10 %) pendant 15 s : lance et relance le Déchaînement. Pris par 100 % des meilleurs Pugilistes."
+        },
+        {
+          "name": "Clone",
+          "kind": "Stigma",
+          "role": "Burst",
+          "priority": {
+            "PvE": 0.9,
+            "PvP": 0.85
+          },
+          "target": {
+            "PvE": 5,
+            "PvP": 5
+          },
+          "why": "Jusqu'à 5 clones à 75 % d'ATQ pendant 15 s : le buff de burst à empiler avec Fureur et Fracture."
+        },
+        {
+          "name": "Fracture",
+          "kind": "Stigma",
+          "role": "Dégâts automatiques",
+          "priority": {
+            "PvE": 0.85,
+            "PvP": 0.4
+          },
+          "target": {
+            "PvE": 5,
+            "PvP": 1
+          },
+          "why": "2 × 90 % d'ATQ sur 4 cibles tous les 8 coups pendant 20 s. Pris par 100 % des meilleurs."
+        },
+        {
+          "name": "Blocage ciblé",
+          "kind": "Stigma",
+          "role": "Blocage, rage",
+          "priority": {
+            "PvE": 0.8,
+            "PvP": 0.7
+          },
+          "target": {
+            "PvE": 5,
+            "PvP": 5
+          },
+          "why": "Parade garantie un instant, 205 de rage et 300 d'endurance au blocage, et ouvre Coup de pied balayé."
+        },
+        {
+          "name": "Entaille déferlante",
+          "kind": "Stigma",
+          "role": "Ouverture",
+          "priority": {
+            "PvE": 0.7,
+            "PvP": 0.6
+          },
+          "target": {
+            "PvE": 5,
+            "PvP": 5
+          },
+          "why": "Ruée à 20 m, 180 % d'ATQ, étourdissement (sûr sur les monstres)."
+        },
+        {
+          "name": "Pleine puissance",
+          "kind": "Stigma",
+          "role": "Burst final",
+          "priority": {
+            "PvE": 0.65,
+            "PvP": 0.8
+          },
+          "target": {
+            "PvE": 5,
+            "PvP": 10
+          },
+          "why": "Vide la rage : 375 % d'ATQ à vide, jusqu'à 2 062,5 % rage pleine, sur 4 cibles. Le plus gros coup de la classe, 72 % des meilleurs le prennent."
+        },
+        {
+          "name": "Décharge d'énergie",
+          "kind": "Stigma",
+          "role": "Distance, farm",
+          "priority": {
+            "PvE": 0.45,
+            "PvP": 0.4
+          },
+          "target": {
+            "PvE": 5,
+            "PvP": 5
+          },
+          "why": "230 % d'ATQ à 20 m, recharge 45 s : pratique en farm."
+        },
+        {
+          "name": "Blocage sanguin",
+          "kind": "Stigma",
+          "role": "Anti-soin, drain",
+          "priority": {
+            "PvE": 0.35,
+            "PvP": 0.95
+          },
+          "target": {
+            "PvE": 1,
+            "PvP": 10
+          },
+          "why": "2 × 170 % d'ATQ sur 4 cibles, soins reçus −65 % pendant 10 s, 30 % des dégâts rendus en PV : le stigma JcJ."
+        },
+        {
+          "name": "Imparable",
+          "kind": "Stigma",
+          "role": "Survie JcJ",
+          "priority": {
+            "PvE": 0.15,
+            "PvP": 0.9
+          },
+          "target": {
+            "PvE": 1,
+            "PvP": 10
+          },
+          "why": "Tes PV ne descendent pas sous 10 % pendant 4 s."
+        },
+        {
+          "name": "Frappe percutante",
+          "kind": "Stigma",
+          "role": "Zone",
+          "priority": {
+            "PvE": 0.2,
+            "PvP": 0.45
+          },
+          "target": {
+            "PvE": 1,
+            "PvP": 5
+          },
+          "why": "175 % d'ATQ sur 4 cibles à 20 m, étourdissement possible."
+        },
+        {
+          "name": "Frappe sismique",
+          "kind": "Stigma",
+          "role": "Rapprochement",
+          "priority": {
+            "PvE": 0.2,
+            "PvP": 0.3
+          },
+          "target": {
+            "PvE": 1,
+            "PvP": 1
+          },
+          "why": "Ruée à 10 m, 190 % d'ATQ sur 4 cibles, ralentissement possible."
+        },
+        {
+          "name": "Pas éclair",
+          "kind": "Stigma",
+          "role": "Repositionnement",
+          "priority": {
+            "PvE": 0.15,
+            "PvP": 0.35
+          },
+          "target": {
+            "PvE": 1,
+            "PvP": 1
+          },
+          "why": "Passe de l'autre côté d'une cible à 20 m, 180 % d'ATQ : repasser de face."
+        },
+        {
+          "name": "Invocation de zone",
+          "kind": "Stigma",
+          "role": "Retour en arrière",
+          "priority": {
+            "PvE": 0.1,
+            "PvP": 0.3
+          },
+          "target": {
+            "PvE": 1,
+            "PvP": 1
+          },
+          "why": "Zone de retour : 20 s plus tard, tu y reviens et elle frappe à 230 % d'ATQ. Très peu utilisée."
+        }
+      ],
+      "play": {
+        "PvE": {
+          "rotation": [
+            {
+              "name": "Ouverture",
+              "steps": [
+                "Frappe successive",
+                "Fureur",
+                "Clone",
+                "Fracture",
+                "Entaille déferlante",
+                "Déchaînement",
+                "Coup ascendant",
+                "Poing explosif"
+              ],
+              "note": "Frappe successive si la rage est sous 100 (ou Fureur d'abord), les trois buffs ensemble, puis Déchaînement et les deux coups chargés."
+            },
+            {
+              "name": "Boucle en Déchaînement",
+              "steps": [
+                "Coup de pied volant",
+                "Poing enchaîné",
+                "Poing explosif",
+                "Coup ascendant"
+              ],
+              "note": "Coup de pied volant en continu, Poing enchaîné et Poing explosif à chaque recharge (Poing explosif rend la rage), Coup ascendant dès qu'il revient."
+            },
+            {
+              "name": "Blocage",
+              "steps": [
+                "Blocage ciblé",
+                "Coup de pied balayé"
+              ],
+              "note": "Blocage ciblé sur une attaque du boss : rage, endurance, et Coup de pied balayé derrière."
+            },
+            {
+              "name": "Burst",
+              "steps": [
+                "Fureur",
+                "Pleine puissance"
+              ],
+              "note": "Pleine puissance rage pleine, juste après Fureur, pour un coup jusqu'à 2 062 % d'ATQ."
+            }
+          ],
+          "tips": [
+            "Reste de face au boss : Domination et Percée frontale ne comptent que de face.",
+            "Ne laisse pas retomber le Déchaînement : après une mécanique, Fureur le relance d'un coup.",
+            "Après une esquive, Plaquage à l'épaule te ramène au contact avec 50 de rage.",
+            "Rafale du typhon pendant le déséquilibre du boss."
+          ]
+        },
+        "PvP": {
+          "rotation": [
+            {
+              "name": "Engagement",
+              "steps": [
+                "Tourbillon",
+                "Coup puissant au sol",
+                "Coup ascendant",
+                "Blocage sanguin"
+              ],
+              "note": "Plonge, étourdis, envoie en l'air, puis Blocage sanguin contre les soins."
+            },
+            {
+              "name": "Finisher",
+              "steps": [
+                "Fureur",
+                "Pleine puissance"
+              ],
+              "note": "Rage pleine sur une cible contrôlée."
+            }
+          ],
+          "tips": [
+            "Dissipation de choc sur le premier contrôle, Imparable pour survivre au retour.",
+            "Blocage sanguin d'abord contre un soigneur (soins reçus −65 %)."
+          ]
+        }
+      }
     }
   ]
 }
