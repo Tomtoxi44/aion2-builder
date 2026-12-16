@@ -90,7 +90,7 @@ public sealed record CharacterSnapshot
     public required int ServerId { get; init; }
     public required string ServerName { get; init; }
     public required string Name { get; init; }
-    /// <summary>Code de classe officiel : GLADIATOR, TEMPLAR, RANGER, ASSASSIN, ELEMENTALIST, SORCERER, CLERIC, CHANTER.</summary>
+    /// <summary>Code de classe officiel : GLADIATOR, TEMPLAR, RANGER, ASSASSIN, ELEMENTALIST, SORCERER, CLERIC, CHANTER, BRAWLER (Pugiliste, saison 2).</summary>
     public required string ClassCode { get; init; }
     public string? ClassName { get; init; }
     public string? Race { get; init; }

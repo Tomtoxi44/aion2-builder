@@ -50,12 +50,17 @@ public static partial class ArmoryMapper
 
     public static string StripTags(string? s) => TagRegex().Replace(s ?? "", "");
 
+    /// <summary>Pugiliste (saison 2, 16/12) : pcId 45 à 48, pas à la suite des 8 premières classes (37 à 44 ne servent pas).</summary>
+    const int BrawlerPcId = 45;
+
     public static string? ClassFromPcId(int pcId) =>
-        pcId >= 5 && (pcId - 5) / 4 < ClassByPcBlock.Length ? ClassByPcBlock[(pcId - 5) / 4] : null;
+        pcId is >= BrawlerPcId and < BrawlerPcId + 4 ? "BRAWLER"
+        : pcId >= 5 && (pcId - 5) / 4 < ClassByPcBlock.Length ? ClassByPcBlock[(pcId - 5) / 4] : null;
 
     /// <summary>Les 4 pcId d'une classe (genre × race), pour chercher ses joueurs.</summary>
     public static IEnumerable<int> PcIds(string classCode) =>
-        System.Array.IndexOf(ClassByPcBlock, classCode) is var i and >= 0 ? Enumerable.Range(5 + 4 * i, 4) : [];
+        classCode == "BRAWLER" ? Enumerable.Range(BrawlerPcId, 4)
+        : System.Array.IndexOf(ClassByPcBlock, classCode) is var i and >= 0 ? Enumerable.Range(5 + 4 * i, 4) : [];
 
     public static CharacterSnapshot Map(RawCharacter raw, GameDatabase data)
     {

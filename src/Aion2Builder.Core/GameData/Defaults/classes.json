@@ -1254,6 +1254,12 @@
         { "name": "Choc d'assaut", "kind": "Stigma", "role": "Zone + étourdissement", "priority": { "PvE": 0.15, "PvP": 0.25 }, "target": { "PvE": 1, "PvP": 1 },
           "why": "167 % d'ATQ et 30 % de chance d'étourdir 3 s : à ignorer selon le guide." }
       ]
+    },
+    {
+      "code": "BRAWLER", "name": "Pugiliste", "aliases": ["Brawler"], "role": "dps",
+      "coreSkills": { "PvE": [], "PvP": [] },
+      "notes": ["Nouvelle classe de la saison 2 (16/12), aux gantelets. Pas encore de guide : le Builder fait une analyse générique de DPS au corps à corps. Les compétences (12 actives, 10 passives, 13 stigmas) viennent de la fiche officielle ; leurs recharges et leurs dégâts ne sont pas encore connus, et leur priorité est à valider. Le relevé du jeudi des meilleurs Pugilistes donnera les premiers repères (niveaux des passifs, cases Daevanion, stats)."],
+      "skillsSource": "Fiche officielle (aion2.plaync.com), 16/12/2026 : noms et types seulement."
     }
   ]
 }

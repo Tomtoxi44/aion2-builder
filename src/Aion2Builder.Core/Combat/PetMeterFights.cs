@@ -117,7 +117,7 @@ public static class PetMeterFights
     /// <summary>Classe d'un joueur d'après le préfixe de ses sorts (11 : Gladiateur… ; skills.json du Pet Meter).</summary>
     static readonly Dictionary<int, string> ClassByPrefix = new()
     {
-        [11] = "GLADIATOR", [12] = "TEMPLAR", [13] = "ASSASSIN", [14] = "RANGER", [15] = "SORCERER", [16] = "ELEMENTALIST", [17] = "CLERIC", [18] = "CHANTER",
+        [11] = "GLADIATOR", [12] = "TEMPLAR", [13] = "ASSASSIN", [14] = "RANGER", [15] = "SORCERER", [16] = "ELEMENTALIST", [17] = "CLERIC", [18] = "CHANTER", [19] = "BRAWLER",
     };
 
     static CombatPlayer Player(FightPlayer p, GameDatabase db)
