@@ -1236,7 +1236,7 @@
         { "name": "Défense ciblée", "kind": "Stigma", "role": "Blocage garanti", "priority": { "PvE": 0.75, "PvP": 0.4 }, "target": { "PvE": 5, "PvP": 1 },
           "why": "Blocage garanti un instant, rend PM et endurance sur un blocage. Niveau 5 : une utilisation de plus. Quatrième stigma du set JcE." },
         { "name": "Mantra de sprint", "kind": "Stigma", "role": "Mantra de vitesse", "priority": { "PvE": 0.55, "PvP": 0.6 }, "target": { "PvE": 5, "PvP": 5 },
-          "why": "Interrupteur : +10,5 % de vitesse pour toi et le groupe proche, petits soins à 15 % de chance par coup. Donjons et combats au sol, pas en Abysses ; en arène, à la place de Coup fracassant (stigma)." },
+          "why": "Retirée du jeu le 16/12, remplacée par « Storm Spell » (nom des notes anglaises : ATQ +10 % pendant 10 s, Boost de soins à 0 %). Avant : interrupteur : +10,5 % de vitesse pour toi et le groupe proche, petits soins à 15 % de chance par coup. Donjons et combats au sol, pas en Abysses ; en arène, à la place de Coup fracassant (stigma)." },
         { "name": "Toucher guérisseur", "kind": "Stigma", "role": "Soin de groupe", "priority": { "PvE": 0.5, "PvP": 0.4 }, "target": { "PvE": 5, "PvP": 5 },
           "why": "Gros soin du groupe à 40 m (recharge 30 s). Niveaux : 5 +20 % sous 50 % de PV, 15 retire 5 affaiblissements. En groupe ou sans Clerc." },
         { "name": "Pouvoir d'obstruction", "kind": "Stigma", "role": "Bouclier de groupe", "priority": { "PvE": 0.45, "PvP": 0.35 }, "target": { "PvE": 5, "PvP": 5 },
