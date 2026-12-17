@@ -689,6 +689,13 @@ public sealed record SpellData
     public List<string>? TriggeredBy { get; init; }
     /// <summary>Buff passif : ce qui le déclenche, pour l'analyse de combat (temps actif trop bas).</summary>
     public string? Trigger { get; init; }
+    /// <summary>Simulation : +<see cref="Boost"/> (1,5 = +150 %) de dégâts si l'un de ces sorts a été lancé dans les
+    /// <see cref="BoostWindow"/> secondes (Esprit combatif du Pugiliste).</summary>
+    public List<string>? BoostedBy { get; init; }
+    public double Boost { get; init; }
+    public double BoostWindow { get; init; }
+    /// <summary>Simulation : remet à zéro la recharge de ces sorts quand il est lancé (Blocage ciblé du Pugiliste).</summary>
+    public List<string>? Resets { get; init; }
     /// <summary>Spécialisations du sort (relevées sur metabot.gg) : niveau de compétence requis et effet.</summary>
     public List<SpellSpec> Specs { get; init; } = [];
 }

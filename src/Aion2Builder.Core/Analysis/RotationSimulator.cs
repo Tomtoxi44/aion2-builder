@@ -13,9 +13,11 @@ public sealed record RotationCast(string Name, int Casts, double Damage, bool Tr
 /// <summary>
 /// Simulateur de rotation volontairement simple, pour comparer des rotations entre elles : les sorts à recharge partent
 /// dans l'ordre de la rotation dès qu'ils sont prêts (et que leur condition est remplie) ; entre deux, le meilleur sort
-/// sans recharge. 1 s par lancer, 2 s pour un sort chargé (au maximum). Ni buffs, ni PM, ni critiques ; les sorts
+/// sans recharge. 1 s par lancer, 2 s pour un sort chargé (au maximum). Ni PM, ni critiques ; les sorts
 /// impossibles sur un boss sont écartés. Un sort sans dégâts n'est lancé que s'il ouvre un sort de la rotation (Blocage ciblé
-/// avant Coup de pied balayé) : il prend alors son tour. Les données viennent de spells.json (niveau 1).
+/// avant Coup de pied balayé) : il prend alors son tour. Seul buff compté : un sort renforcé par un autre lancé juste avant
+/// (Esprit combatif : Coup puissant au sol ou Coup de pied balayé, puis Coup ascendant et Poing explosif à +150 %) ; un sort
+/// peut aussi remettre à zéro la recharge d'autres (Blocage ciblé, blocage supposé réussi). Les données viennent de spells.json (niveau 1).
 /// </summary>
 public static class RotationSimulator
 {
@@ -50,6 +52,14 @@ public static class RotationSimulator
             if (boss && !s.Boss) { skipped.Add($"{s.Name} (condition impossible sur un boss)"); continue; }
             order.Add(s);
         }
+        // Un sort qui en renforce d'autres (Coup de pied balayé pour Esprit combatif) passe devant le premier qu'il renforce.
+        if (order.FindIndex(s => s.BoostedBy is { Count: > 0 }) is >= 0 and var firstBoosted)
+        {
+            var boosters = order.SelectMany(s => s.BoostedBy ?? []).Select(Norm).ToHashSet();
+            var late = order.Skip(firstBoosted + 1).Where(s => boosters.Contains(Norm(s.Name))).ToList();
+            foreach (var b in late) order.Remove(b);
+            order.InsertRange(firstBoosted, late);
+        }
         // Un sort sans dégâts qu'un sort gardé exige (Blocage ciblé pour Coup de pied balayé) se lance juste avant lui :
         // sans ça, le sort qui en dépend ne partirait jamais.
         foreach (var opener in openers)
@@ -77,6 +87,9 @@ public static class RotationSimulator
                        ?? fillers.Where(s => Ok(s, time)).OrderByDescending(Hit).FirstOrDefault();
             if (pick is null) { time += CastTime; continue; }
             var damage = Hit(pick);
+            if (pick.BoostedBy is { Count: > 0 } boosters
+                && boosters.Any(b => last.TryGetValue(Norm(b), out var at) && time - at <= pick.BoostWindow + 1e-9))
+                damage *= 1 + pick.Boost;
             total += damage;
             if (damage > 0) Add(pick, damage);
             foreach (var proc in procs.Where(p => p.TriggeredBy!.Any(n => Norm(n) == Norm(pick.Name))))
@@ -85,6 +98,8 @@ public static class RotationSimulator
                 Add(proc, Hit(proc));
             }
             ready[pick] = time + pick.Cooldown;
+            foreach (var reset in pick.Resets ?? [])
+                if (order.FirstOrDefault(s => Norm(s.Name) == Norm(reset)) is { } r) ready[r] = time;
             last[Norm(pick.Name)] = time;
             time += ChargedSpells.Contains(pick.Name) ? ChargedCastTime : CastTime;
         }

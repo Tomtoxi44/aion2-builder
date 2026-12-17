@@ -415,7 +415,7 @@ static int Rotation(Args cli)
     var mode = (cli.Get("mode") ?? "pve").ToLowerInvariant() is "pvp" or "jcj" ? GameMode.PvP : GameMode.PvE;
     var targets = int.TryParse(cli.Get("targets"), out var t) ? Math.Max(1, t) : 1;
     var duration = double.TryParse(cli.Get("duration"), out var d) ? Math.Max(10, d) : 120;
-    Console.WriteLine($"Rotations simulées — {cls.Name}, {GameDatabase.ModeName(mode)}, {targets} cible(s), {duration:0} s (sorts au niveau 1, sans buffs ni critiques)");
+    Console.WriteLine($"Rotations simulées — {cls.Name}, {GameDatabase.ModeName(mode)}, {targets} cible(s), {duration:0} s (sorts au niveau 1, sans critiques ; seul buff : Esprit combatif du Pugiliste)");
     foreach (var (title, play) in new[] { ("Rotation des joueurs", cls.Play.GetValueOrDefault(mode)), ("Rotation conçue", cls.Designed?.Play.GetValueOrDefault(mode)) })
     {
         var sim = RotationSimulator.Run(db, cls.Code, RotationSimulator.Priority(play), duration, targets, boss: mode != GameMode.PvP);
