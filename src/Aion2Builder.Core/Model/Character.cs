@@ -122,6 +122,8 @@ public sealed record PlayerInputs
     public int UnspentDaevanion { get; init; }
     public int UnspentAriel { get; init; }
     public int UnspentAzphel { get; init; }
+    /// <summary>Points du 7e plateau (Marchutan, saison 2) : ses propres cristaux, valables en JcE comme en JcJ.</summary>
+    public int UnspentMarchutan { get; init; }
     /// <summary>Build suivi par les conseils : « players » (guides et joueurs observés) ou « designed » (build conçu).</summary>
     public string Build { get; init; } = "players";
     [System.Text.Json.Serialization.JsonIgnore] public bool UsesDesigned => Build == "designed";
@@ -160,6 +162,7 @@ public sealed record PlayerInputs
     {
         "PvE" => UnspentAriel,
         "PvP" => UnspentAzphel,
+        "Marchutan" => UnspentMarchutan,
         _ => UnspentDaevanion,
     };
 }

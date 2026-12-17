@@ -313,7 +313,7 @@ La liste des serveurs est gardée en cache une semaine dans `%APPDATA%\Aion2Buil
    moins cher des deux, un clic pour changer. Chances relevées sur MetaBot.GG.
 
 Le site officiel ne montre pas les points non dépensés (compétences, Daevanion, cristaux Ariel/Azphel) : indique-les
-dans les onglets Compétences et Daevanion, ou avec `--sp`, `--dp`, `--ariel`, `--azphel` dans le CLI. Ils sont gardés par
+dans les onglets Compétences et Daevanion, ou avec `--sp`, `--dp`, `--ariel`, `--azphel`, `--marchutan` dans le CLI. Ils sont gardés par
 personnage. Survole une stat, une famille de stats, une note ou une case Daevanion pour son explication.
 
 **Stats en jeu** (Stats → « Stats en jeu », replié, facultatif). Le site officiel ne donne ni les stats de base de la classe,

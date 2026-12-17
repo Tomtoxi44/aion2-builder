@@ -5,7 +5,7 @@ namespace Aion2Builder.Analysis;
 
 /// <summary>
 /// Daevanion. Une case ne s'ouvre qu'à côté d'une case ouverte (haut/bas/gauche/droite, depuis le centre) et coûte
-/// 1, 2, 3 ou 4 points selon sa couleur. Chaque réserve (plateaux communs, Ariel en JcE, Azphel en JcJ) est traitée
+/// 1, 2, 3 ou 4 points selon sa couleur. Chaque réserve (plateaux communs, Ariel en JcE, Azphel en JcJ, Marchutan dans les deux) est traitée
 /// à part, avec deux plans :
 /// - réorganisation : la meilleure répartition des points déjà dépensés (+ non dépensés) en repartant du centre,
 ///   comparée au placement actuel → cases à retirer et cases à prendre ;
@@ -17,7 +17,8 @@ public sealed class DaevanionPlanner(GameDatabase db, StatAnalyzer stats)
     static readonly (int R, int C)[] Neighbors = [(-1, 0), (1, 0), (0, -1), (0, 1)];
 
     public string Pool(DaevanionBoard b) => db.Settings.Daevanion.BoardPools.GetValueOrDefault(b.Name, NormalPool);
-    public static bool Relevant(string pool, GameMode mode) => pool == NormalPool || pool == mode.ToString();
+    /// <summary>Une réserve compte dans le mode : les plateaux communs et ceux à cristaux propres sans mode (Marchutan) toujours, Ariel en JcE, Azphel en JcJ.</summary>
+    public static bool Relevant(string pool, GameMode mode) => pool == NormalPool || pool == mode.ToString() || !Enum.TryParse<GameMode>(pool, out _);
     public string PoolName(string pool) => db.Settings.Daevanion.PoolNames.GetValueOrDefault(pool, pool);
     public double NodeCost(DaevanionNode n) => n.IsStart ? 0 : Math.Max(0.1, db.Settings.Daevanion.NodeCost.GetValueOrDefault(n.Grade, 1));
 

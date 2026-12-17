@@ -58,7 +58,7 @@ static int Help()
           import-raw <dossier> [--region eu]                  Réimporte des réponses brutes sauvegardées
           advise <nom|fichier.json> [--server <serveur>]      Analyse et conseils
                  [--mode pve|pvp|both] [--refresh] [--json]   (importe le personnage s'il n'est pas enregistré)
-                 [--sp N] [--dp N] [--ariel N] [--azphel N]  points non dépensés (compétences, Daevanion), gardés par personnage
+                 [--sp N] [--dp N] [--ariel N] [--azphel N] [--marchutan N]  points non dépensés (compétences, Daevanion), gardés par personnage
                  [--build joueurs|concu]                      build qui guide les conseils (joueurs ou conçu), gardé par personnage
                  [--md <fichier.md>]                          écrit le rapport en Markdown (à garder ou partager)
                  [--resume]                                   résumé court à coller dans Discord (bouton de l'Accueil)
@@ -163,6 +163,7 @@ static async Task<int> Advise(Args cli)
         UnspentDaevanion = Opt("dp", inputs.UnspentDaevanion),
         UnspentAriel = Opt("ariel", inputs.UnspentAriel),
         UnspentAzphel = Opt("azphel", inputs.UnspentAzphel),
+        UnspentMarchutan = Opt("marchutan", inputs.UnspentMarchutan),
         Build = cli.Get("build")?.ToLowerInvariant() switch
         {
             "designed" or "concu" or "conçu" => "designed",

@@ -1303,6 +1303,249 @@
         "La Corée a retravaillé la classe le 11/11 (Coup ascendant à 10 s, « esprit combatif » après Coup de pied balayé, Coup puissant au sol ou Déchaînement) : ce n'est pas dans les fichiers du jeu Global du 11/11 ; à revoir si les notes Global le reprennent."
       ],
       "skillsSource": "Pugiliste, 16/12/2026 : noms et types de la fiche officielle ; recharges et % d'ATQ d'aion2data.com (https://aion2data.com/classes/brawler, fichiers du jeu Global) ; ordre des compétences, stigmas et Daevanion des 50 meilleurs Pugilistes coréens (shugo.gg, 16/11) ; rotation, stats visées et mécaniques du guide coréen d'aion2.run (sources Inven, arca.live, aion2tool). Version coréenne (niveau 55, 9 stigmas) : priorités à valider sur Global avec le relevé du jeudi.",
+      "designed": {
+        "summary": "Même cœur que les joueurs : Déchaînement, Poing explosif, Coup ascendant, Fureur et Fracture. Le calcul change trois choses : Coup de pied balayé derrière chaque Blocage ciblé (600 % d'ATQ toutes les 20 s), Pleine puissance et Blocage sanguin à la place d'Entaille déferlante et de Clone dans les stigmas, et les passifs qui ajoutent des dégâts à chaque coup (Allègement, Percée frontale) au niveau 10, comme chez les 8 meilleurs Pugilistes EU.",
+        "method": "Données des sorts d'aion2data.com (fichiers du jeu Global du 11/11, actives au niveau 10, stigmas au niveau 20) : dégâts par seconde = % d'ATQ ÷ temps de recharge (× nombre de cibles), pondérés par leurs conditions (blocage pour Coup de pied balayé, déséquilibre pour Rafale du typhon, rage pleine pour Pleine puissance) ; effets déclenchés par les coups comptés à environ 2 coups par seconde (Fracture, Clone, Allègement, Percée frontale). Comparé aux niveaux de passifs des 8 Pugilistes EU à la plus forte puissance de combat (relevé du 17/12/2026).",
+        "skills": [
+          {
+            "name": "Coup de pied balayé",
+            "kind": "Active",
+            "role": "Contre-attaque après blocage",
+            "priority": {
+              "PvE": 0.85,
+              "PvP": 0.5
+            },
+            "target": {
+              "PvE": 10,
+              "PvP": 5
+            },
+            "why": "2 × 300 % d'ATQ, recharge 10 s, après un blocage. Avec Blocage ciblé toutes les 20 s, c'est 600 % toutes les 20 s au moins (30 % d'ATQ par seconde) : ta deuxième source de dégâts sur un boss, derrière Poing explosif (40 %). Les blocages naturels de face le rouvrent aussi. Et c'est la compétence où un point rapporte le plus : +216 de dégâts fixes par point, presque deux fois Coup ascendant (aion2data)."
+          },
+          {
+            "name": "Frappe successive",
+            "kind": "Active",
+            "role": "Rage du premier Déchaînement",
+            "priority": {
+              "PvE": 0.5,
+              "PvP": 0.5
+            },
+            "target": {
+              "PvE": 4,
+              "PvP": 5
+            },
+            "why": "3 × 45,6 % d'ATQ et 30 de rage par lancer : utile pour atteindre 100 de rage avant le premier Déchaînement. Ensuite, Fureur (90 %), Poing explosif (jusqu'à 300) et Blocage ciblé (205) remplissent la rage. Elle frappe moins fort que Coup de pied volant (136,8 % contre 225 %), et c'est l'active où un point rapporte le moins (41 par point)."
+          },
+          {
+            "name": "Allègement",
+            "kind": "Passive",
+            "role": "Dégâts à chaque coup",
+            "priority": {
+              "PvE": 0.8,
+              "PvP": 0.3
+            },
+            "target": {
+              "PvE": 10,
+              "PvP": 2
+            },
+            "why": "+30 % d'ATQ de dégâts à chaque coup qui touche une cible à plus de 50 % de PV. À 2 coups par seconde, ça fait environ 30 % d'ATQ par seconde en moyenne sur un boss (la moitié du combat) et plus sur les monstres. 7 des 8 meilleurs Pugilistes EU l'ont au niveau 10."
+          },
+          {
+            "name": "Percée frontale",
+            "kind": "Passive",
+            "role": "CRIT et dégâts de face",
+            "priority": {
+              "PvE": 0.85,
+              "PvP": 0.6
+            },
+            "target": {
+              "PvE": 10,
+              "PvP": 6
+            },
+            "why": "CRIT +190 et Précision +100, plus 25 % de chance de 32 % d'ATQ en plus à chaque coup de face : environ 8 % d'ATQ par coup, 16 % par seconde. C'est le seul passif de CRIT, et Poing enchaîné hors Déchaînement part sur un critique. Les 8 meilleurs Pugilistes EU l'ont tous au niveau 10."
+          },
+          {
+            "name": "Rage colossale",
+            "kind": "Passive",
+            "role": "Durée du Déchaînement",
+            "priority": {
+              "PvE": 0.85,
+              "PvP": 0.6
+            },
+            "target": {
+              "PvE": 10,
+              "PvP": 5
+            },
+            "why": "Rage max +250 et consommation ralentie à 91 par seconde au niveau 10. Poing explosif rend 30 de rage par seconde et Blocage ciblé environ 10 : chaque niveau garde le Déchaînement allumé plus longtemps, et c'est en Déchaînement que la classe fait ses dégâts. Les 8 meilleurs Pugilistes EU l'ont tous au niveau 10."
+          },
+          {
+            "name": "Pleine puissance",
+            "kind": "Stigma",
+            "role": "Burst final",
+            "priority": {
+              "PvE": 0.9,
+              "PvP": 0.8
+            },
+            "target": {
+              "PvE": 10,
+              "PvP": 10
+            },
+            "why": "Jusqu'à 2 062,5 % d'ATQ sur 4 cibles toutes les 90 s avec la rage pleine (Fureur juste avant) : 23 % d'ATQ par seconde sur un boss, 92 % sur un pack. Le meilleur stigma de dégâts, de loin, et celui où un point de stigma rapporte le plus (180 par point, trois fois plus que les autres)."
+          },
+          {
+            "name": "Blocage ciblé",
+            "kind": "Stigma",
+            "role": "Blocage, rage, ouvre Coup de pied balayé",
+            "priority": {
+              "PvE": 0.9,
+              "PvP": 0.7
+            },
+            "target": {
+              "PvE": 5,
+              "PvP": 5
+            },
+            "why": "Parade garantie un instant, puis 205 de rage et 300 d'endurance au blocage. Surtout, il ouvre Coup de pied balayé (600 % d'ATQ). Tu te bats de face : les attaques frontales du boss te visent, il y a toujours un coup à bloquer."
+          },
+          {
+            "name": "Blocage sanguin",
+            "kind": "Stigma",
+            "role": "Dégâts de zone, drain",
+            "priority": {
+              "PvE": 0.75,
+              "PvP": 0.95
+            },
+            "target": {
+              "PvE": 5,
+              "PvP": 10
+            },
+            "why": "2 × 170 % d'ATQ sur 4 cibles toutes les 30 s, sans condition : 11 % d'ATQ par seconde sur un boss, 45 % sur un pack, et 30 % des dégâts rendus en PV. Plus que Clone (environ 4 %), Décharge d'énergie (5 %) ou Entaille déferlante (3 %)."
+          },
+          {
+            "name": "Clone",
+            "kind": "Stigma",
+            "role": "Burst",
+            "priority": {
+              "PvE": 0.6,
+              "PvP": 0.85
+            },
+            "target": {
+              "PvE": 1,
+              "PvP": 5
+            },
+            "why": "15 % de chance par coup d'invoquer un clone, 5 au plus en 15 s, qui frappe à 75 % d'ATQ : environ 375 % toutes les 90 s, 4 % d'ATQ par seconde. C'est moins que Blocage sanguin. Les meilleurs Coréens le prennent : si un clone frappe plusieurs fois (le texte du jeu ne le dit pas), il repasse devant."
+          },
+          {
+            "name": "Entaille déferlante",
+            "kind": "Stigma",
+            "role": "Ruée, étourdissement",
+            "priority": {
+              "PvE": 0.4,
+              "PvP": 0.6
+            },
+            "target": {
+              "PvE": 1,
+              "PvP": 5
+            },
+            "why": "180 % d'ATQ toutes les 60 s, soit 3 % d'ATQ par seconde sur un boss. Sa ruée et son étourdissement servent en donjon, pas ses dégâts."
+          }
+        ],
+        "play": {
+          "PvE": {
+            "rotation": [
+              {
+                "name": "Ouverture",
+                "steps": [
+                  "Frappe successive",
+                  "Déchaînement",
+                  "Fracture",
+                  "Poing explosif",
+                  "Coup ascendant",
+                  "Poing enchaîné",
+                  "Fureur",
+                  "Pleine puissance"
+                ],
+                "note": "Frappe successive jusqu'à 100 de rage, Déchaînement, puis Fracture avant les gros coups pour que ses déclenchements tombent dessus. Fureur rend 90 % de la rage : Pleine puissance juste après, rage pleine et +20 % de dégâts."
+              },
+              {
+                "name": "Boucle en Déchaînement",
+                "steps": [
+                  "Poing explosif",
+                  "Coup ascendant",
+                  "Poing enchaîné",
+                  "Blocage sanguin",
+                  "Coup de pied volant"
+                ],
+                "note": "Poing explosif à chaque recharge (il rend la rage). Coup ascendant et Poing enchaîné dès qu'ils reviennent, Blocage sanguin toutes les 30 s, Coup de pied volant entre deux."
+              },
+              {
+                "name": "Blocage",
+                "steps": [
+                  "Blocage ciblé",
+                  "Coup de pied balayé"
+                ],
+                "note": "Toutes les 20 s, Blocage ciblé sur une attaque du boss : 205 de rage, puis Coup de pied balayé (2 × 300 %) tout de suite. Un blocage naturel le rouvre aussi."
+              },
+              {
+                "name": "Burst",
+                "steps": [
+                  "Fureur",
+                  "Pleine puissance",
+                  "Poing explosif",
+                  "Déchaînement"
+                ],
+                "note": "Toutes les 90 s. Pleine puissance vide la rage et coupe le Déchaînement : Poing explosif la remonte, puis relance Déchaînement."
+              }
+            ],
+            "tips": [
+              "Reste de face : Domination, Percée frontale et tes blocages ne comptent que de face.",
+              "Chaque blocage ouvre Coup de pied balayé : garde Blocage ciblé pour une attaque du boss, pas pour rien.",
+              "Fureur puis Pleine puissance ensemble : rage pleine et +20 % sur ton plus gros coup.",
+              "Rafale du typhon pendant le déséquilibre du boss : 4 × 82,5 %, plus que Coup de pied volant."
+            ]
+          },
+          "PvP": {
+            "rotation": [
+              {
+                "name": "Engagement",
+                "steps": [
+                  "Tourbillon",
+                  "Coup puissant au sol",
+                  "Coup ascendant",
+                  "Blocage sanguin"
+                ],
+                "note": "Plonge, étourdis, envoie en l'air, puis Blocage sanguin contre les soins."
+              },
+              {
+                "name": "Contre",
+                "steps": [
+                  "Blocage ciblé",
+                  "Coup de pied balayé"
+                ],
+                "note": "Blocage ciblé sur son attaque : 600 % d'ATQ et 50 % de chance de l'étourdir 2 s."
+              },
+              {
+                "name": "Finisher",
+                "steps": [
+                  "Fureur",
+                  "Pleine puissance"
+                ],
+                "note": "Rage pleine sur une cible contrôlée."
+              }
+            ],
+            "tips": [
+              "Dissipation de choc sur le premier contrôle, Imparable pour survivre au retour.",
+              "Blocage sanguin d'abord contre un soigneur (soins reçus −65 %)."
+            ]
+          }
+        },
+        "differences": [
+          "Coup de pied balayé monte fort (0,85 et niveau 10, contre 0,40 et niveau 4) : derrière chaque Blocage ciblé, 600 % d'ATQ toutes les 20 s (30 % par seconde), et c'est la compétence où un point rapporte le plus.",
+          "Pleine puissance passe devant Entaille déferlante (0,90 contre 0,65 ; Entaille déferlante tombe à 0,40 contre 0,70) : 23 % d'ATQ par seconde sur un boss, contre 3 %.",
+          "Blocage sanguin entre dans les stigmas JcE et Clone recule (0,75 contre 0,35 ; 0,60 contre 0,90) : 11 % d'ATQ par seconde sans condition contre environ 4 %, et 45 % contre 4 % sur un pack.",
+          "Allègement, Percée frontale et Rage colossale visent le niveau 10 (contre 2, 6 et 8) : des dégâts à chaque coup et un Déchaînement plus long. Les 8 meilleurs Pugilistes EU du 17/12 les ont au niveau 10 (Allègement : 7 sur 8).",
+          "Frappe successive baisse (0,50 contre 0,70) : elle ne sert qu'à la rage du premier Déchaînement.",
+          "Pour le reste (Déchaînement, Poing explosif, Coup ascendant, Poing enchaîné, Domination, Fureur, Fracture), le calcul arrive au même résultat que les joueurs."
+        ]
+      },
       "skills": [
         {
           "name": "Coup de pied volant",

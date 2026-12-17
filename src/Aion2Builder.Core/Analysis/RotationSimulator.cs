@@ -14,7 +14,8 @@ public sealed record RotationCast(string Name, int Casts, double Damage, bool Tr
 /// Simulateur de rotation volontairement simple, pour comparer des rotations entre elles : les sorts à recharge partent
 /// dans l'ordre de la rotation dès qu'ils sont prêts (et que leur condition est remplie) ; entre deux, le meilleur sort
 /// sans recharge. 1 s par lancer, 2 s pour un sort chargé (au maximum). Ni buffs, ni PM, ni critiques ; les sorts
-/// impossibles sur un boss sont écartés. Les données viennent de spells.json (niveau 1).
+/// impossibles sur un boss sont écartés. Un sort sans dégâts n'est lancé que s'il ouvre un sort de la rotation (Blocage ciblé
+/// avant Coup de pied balayé) : il prend alors son tour. Les données viennent de spells.json (niveau 1).
 /// </summary>
 public static class RotationSimulator
 {
@@ -39,14 +40,21 @@ public static class RotationSimulator
 
         var skipped = new List<string>();
         var order = new List<SpellData>();
+        var openers = new List<SpellData>();
         foreach (var step in priority)
         {
             if (Find(step) is not { } s) continue;
-            if (order.Contains(s) || s.TriggeredBy is { Count: > 0 }) continue;
-            if (s.Coef <= 0) continue; // buffs et utilitaires : pas de dégâts directs à simuler
+            if (order.Contains(s) || openers.Contains(s) || s.TriggeredBy is { Count: > 0 }) continue;
+            // Buffs et utilitaires : pas de dégâts directs à simuler, sauf s'ils ouvrent un sort de la rotation (voir plus bas).
+            if (s.Coef <= 0) { if (s.Cooldown > 0) openers.Add(s); continue; }
             if (boss && !s.Boss) { skipped.Add($"{s.Name} (condition impossible sur un boss)"); continue; }
             order.Add(s);
         }
+        // Un sort sans dégâts qu'un sort gardé exige (Blocage ciblé pour Coup de pied balayé) se lance juste avant lui :
+        // sans ça, le sort qui en dépend ne partirait jamais.
+        foreach (var opener in openers)
+            if (order.FindIndex(s => s.Requires?.Any(r => Norm(r) == Norm(opener.Name)) == true) is >= 0 and var at)
+                order.Insert(at, opener);
         double Hit(SpellData s) => s.Coef * Math.Min(targets, s.Targets);
         var withCooldown = order.Where(s => s.Cooldown > 0).ToList();
         var fillers = order.Where(s => s.Cooldown <= 0).ToList();
@@ -70,7 +78,7 @@ public static class RotationSimulator
             if (pick is null) { time += CastTime; continue; }
             var damage = Hit(pick);
             total += damage;
-            Add(pick, damage);
+            if (damage > 0) Add(pick, damage);
             foreach (var proc in procs.Where(p => p.TriggeredBy!.Any(n => Norm(n) == Norm(pick.Name))))
             {
                 total += Hit(proc);

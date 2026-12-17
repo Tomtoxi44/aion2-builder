@@ -177,6 +177,7 @@ public static partial class Simulator
             UnspentDaevanion = unspent.GetValueOrDefault(DaevanionPlanner.NormalPool, inputs.UnspentDaevanion),
             UnspentAriel = unspent.GetValueOrDefault("PvE", inputs.UnspentAriel),
             UnspentAzphel = unspent.GetValueOrDefault("PvP", inputs.UnspentAzphel),
+            UnspentMarchutan = unspent.GetValueOrDefault("Marchutan", inputs.UnspentMarchutan),
             Build = o.Designed is { } designed ? (designed ? "designed" : "players") : inputs.Build,
         };
         var after = new Advisor(db).Analyze(simulated, before.Mode, simInputs, pets);

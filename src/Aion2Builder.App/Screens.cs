@@ -4800,7 +4800,7 @@ sealed partial class ScreenViews(GameDatabase db, AdviceReport r, PlayerInputs i
                 {
                     Card(ColumnsSpaced("*,*", 28, cols[0], cols[1]), "Rotations simulées · 2 minutes", pick),
                     Expander("Comment c'est simulé", IsOpen("build:sim"), () => Toggle("build:sim"), () =>
-                        T("Les sorts à recharge partent dans l'ordre de la rotation dès qu'ils sont prêts, le meilleur sort sans recharge entre deux ; 1 s par lancer, 2 s pour un sort chargé. " +
+                        T("Les sorts à recharge partent dans l'ordre de la rotation dès qu'ils sont prêts, le meilleur sort sans recharge entre deux ; 1 s par lancer, 2 s pour un sort chargé. Un sort sans dégâts n'est lancé que s'il en ouvre un (Blocage ciblé avant Coup de pied balayé). " +
                           "Données des sorts au niveau 1, sans buffs, PM ni critiques : sert à comparer les ordres de priorité, pas à prédire tes dégâts.", 12, Tok.Text2, wrap: true)
                             .WithLineHeight(1.45).WithMargin(22, 0, 0, 0)),
                 },
@@ -4923,7 +4923,7 @@ sealed partial class ScreenViews(GameDatabase db, AdviceReport r, PlayerInputs i
 
     // ----- Daevanion -----
 
-    string PoolShort(string pool) => pool switch { "PvE" => "Ariel", "PvP" => "Azphel", _ => "Commun" };
+    string PoolShort(string pool) => pool switch { "PvE" => "Ariel", "PvP" => "Azphel", "Marchutan" => "Marchutan", _ => "Commun" };
 
     List<BoardSummary> RelevantBoards => r.Daevanion.Boards.Where(b => b.Relevant && b.Board.Nodes.Count > 0).ToList();
 
@@ -5265,6 +5265,7 @@ sealed partial class ScreenViews(GameDatabase db, AdviceReport r, PlayerInputs i
                     {
                         "PvE" => inputs with { UnspentAriel = v },
                         "PvP" => inputs with { UnspentAzphel = v },
+                        "Marchutan" => inputs with { UnspentMarchutan = v },
                         _ => inputs with { UnspentDaevanion = v },
                     }), Tok.Window),
                 },
