@@ -9,7 +9,7 @@ namespace Aion2Builder.Analysis;
 /// gratuite) ; au-delà, seuls le Daevanion et l'équipement donnent des niveaux. On répartit donc un budget :
 /// d'abord ce qui compte dans la rotation de la classe (dégâts principaux, burst, débuffs), et on reprend des points
 /// aux compétences nettement moins utiles dans ce mode — avec la raison à chaque fois.
-/// Les stigmas sont à part : 4 emplacements, niveaux montés avec des fragments.
+/// Les stigmas sont à part : 6 emplacements au niveau 45, niveaux montés avec des fragments.
 /// </summary>
 public sealed partial class SkillAdvisor(GameDatabase db)
 {

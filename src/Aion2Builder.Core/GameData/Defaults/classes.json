@@ -1121,12 +1121,12 @@
         "PvP": { "StatusResist": 0.8, "Accuracy": 0.85, "HP": 0.85, "Critical": 0.8 }
       },
       "coreSkills": { "PvE": [], "PvP": [] },
-      "notes": ["Soutien qui frappe : les passifs et les stigmas du guide visent les dégâts (ATQ, CRIT, Boost de DGT CRIT, Coup puissant), le Mantra de l'invincibilité porte le groupe. Précision nécessaire tôt, sinon les boss esquivent et parent. Pierres de mana : ATQ, CRIT, Précision. Anneaux : niveaux de Coup ombreux, Coup fracassant et Frappe tournoyante.", "Rotation : Pouvoir de la tempête, Frappe de ruée sur le boss, puis la ligne Coup ombreux (Coup percutant, Rage de Marchutan, Frappe tournoyante, Coup ombreux) et Frappe incandescente en remplissage ; Coup fracassant tenu sur le clic gauche entre les coups. Mantra de l'invincibilité et Mantra de sprint sont des interrupteurs à allumer une fois. Avec un Clerc, ton mantra remplace sa Lumière de protection.", "Daevanion JcE : +4 à Coup ombreux, Frappe incandescente, Coup fracassant et Frappe tournoyante. JcJ : +4 à Frappe déferlante, Dissipation de choc et Coup percutant. JcJ : ouvrir avec Coup percutant pour forcer la Dissipation de choc adverse, temporiser, puis étourdir, renverser et frapper."],
+      "notes": ["Soutien qui frappe : les passifs et les stigmas du guide visent les dégâts (ATQ, CRIT, Boost de DGT CRIT, Coup puissant), le Mantra de l'invincibilité porte le groupe. Précision nécessaire tôt, sinon les boss esquivent et parent. Pierres de mana : ATQ, CRIT, Précision. Anneaux : niveaux de Coup ombreux, Coup fracassant et Frappe tournoyante.", "Rotation : Pouvoir de la tempête, Frappe de ruée sur le boss, puis la ligne Coup ombreux (Coup percutant, Rage de Marchutan, Frappe tournoyante, Coup ombreux) et Frappe incandescente en remplissage ; Coup fracassant tenu sur le clic gauche entre les coups. Mantra de l'invincibilité est un interrupteur à allumer une fois ; Appel de la tempête (ATQ +10 % pendant 10 s, recharge 45 s) se lance avant la ligne de dégâts. Avec un Clerc, ton mantra remplace sa Lumière de protection.", "Daevanion JcE : +4 à Coup ombreux, Frappe incandescente, Coup fracassant et Frappe tournoyante. JcJ : +4 à Frappe déferlante, Dissipation de choc et Coup percutant. JcJ : ouvrir avec Coup percutant pour forcer la Dissipation de choc adverse, temporiser, puis étourdir, renverser et frapper."],
       "skillsSource": "Guide Aède aion2-guides.info (tests de joueurs : Grobs, Arthars), noms et effets français de metabot.gg, et compétences réellement montées par 24 Aèdes niveau 45 (serveurs EU, niveau d'objet 827 à 2469). Deux compétences s'appellent « Coup fracassant » : l'attaque de base (active) et un stigma JcJ. Les entrées « à valider » ne sont pas décrites par les guides.",
       "play": {
         "PvE": {
           "rotation": [
-            { "name": "Ouverture", "steps": ["Mantra de l'invincibilité", "Mantra de sprint", "Pouvoir de la tempête", "Frappe de ruée"], "note": "Les deux mantras sont des interrupteurs à allumer une fois ; Pouvoir de la tempête, puis Frappe de ruée sur le boss." },
+            { "name": "Ouverture", "steps": ["Mantra de l'invincibilité", "Pouvoir de la tempête", "Appel de la tempête", "Frappe de ruée"], "note": "Le mantra est un interrupteur à allumer une fois ; Pouvoir de la tempête et Appel de la tempête, puis Frappe de ruée sur le boss." },
             { "name": "Ligne Coup ombreux", "steps": ["Coup percutant", "Rage de Marchutan", "Frappe tournoyante", "Coup ombreux"], "note": "Coup ombreux en bas de la ligne (priorité la plus haute)." },
             { "name": "Remplissage", "steps": ["Frappe incandescente", "Coup fracassant"], "note": "Macro : ligne Coup ombreux puis Frappe incandescente ; Coup fracassant tenu sur le clic gauche." }
           ],
@@ -1137,7 +1137,7 @@
             { "name": "Ouverture", "steps": ["Coup percutant"], "note": "Force la Dissipation de choc adverse, puis temporise jusqu'au retour de tes contrôles." },
             { "name": "Combo", "steps": ["Coup percutant", "Frappe déferlante", "Coup ombreux", "Frappe tournoyante"], "note": "Étourdir, renverser, frapper." }
           ],
-          "tips": ["Set JcJ solo : Mantra de l'invincibilité, Bénédiction protectrice 15, Rage de Marchutan 10, Coup fracassant (stigma).", "Mantra de sprint en arène à la place du stigma Coup fracassant."]
+          "tips": ["Set JcJ solo : Mantra de l'invincibilité, Bénédiction protectrice 15, Rage de Marchutan 10, Coup fracassant (stigma)."]
         }
       },
       "designed": {
@@ -1235,16 +1235,16 @@
           "why": "234 % d'ATQ sur 4 cibles (recharge 30 s) ; dès le niveau 1, ouvre Coup ombreux pendant 3 s. Niveaux : 10 50 % de chance d'étourdir 3 s (JcJ), 15 −70 % de soins et potions reçus. Niveau 1 en JcE, 10 en JcJ." },
         { "name": "Défense ciblée", "kind": "Stigma", "role": "Blocage garanti", "priority": { "PvE": 0.75, "PvP": 0.4 }, "target": { "PvE": 5, "PvP": 1 },
           "why": "Blocage garanti un instant, rend PM et endurance sur un blocage. Niveau 5 : une utilisation de plus. Quatrième stigma du set JcE." },
-        { "name": "Mantra de sprint", "kind": "Stigma", "role": "Mantra de vitesse", "priority": { "PvE": 0.55, "PvP": 0.6 }, "target": { "PvE": 5, "PvP": 5 },
-          "why": "Retirée du jeu le 16/12, remplacée par « Storm Spell » (nom des notes anglaises : ATQ +10 % pendant 10 s, Boost de soins à 0 %). Avant : interrupteur : +10,5 % de vitesse pour toi et le groupe proche, petits soins à 15 % de chance par coup. Donjons et combats au sol, pas en Abysses ; en arène, à la place de Coup fracassant (stigma)." },
+        { "name": "Appel de la tempête", "kind": "Stigma", "role": "Buff d'ATQ", "priority": { "PvE": 0.55, "PvP": 0.6 }, "target": { "PvE": 5, "PvP": 5 },
+          "why": "ATQ +10 % pendant 10 s (recharge 45 s). Remplace Mantra de sprint depuis le 16/12 ; depuis le 23/12, ne baisse plus tes soins. Niveaux : 5 +100 Précision, 10 +10 % de Coup parfait, 15 +10 % de Boost de DGT d'arme, 20 +10 % d'ATQ de plus." },
         { "name": "Toucher guérisseur", "kind": "Stigma", "role": "Soin de groupe", "priority": { "PvE": 0.5, "PvP": 0.4 }, "target": { "PvE": 5, "PvP": 5 },
           "why": "Gros soin du groupe à 40 m (recharge 30 s). Niveaux : 5 +20 % sous 50 % de PV, 15 retire 5 affaiblissements. En groupe ou sans Clerc." },
         { "name": "Pouvoir d'obstruction", "kind": "Stigma", "role": "Bouclier de groupe", "priority": { "PvE": 0.45, "PvP": 0.35 }, "target": { "PvE": 5, "PvP": 5 },
-          "why": "Bouclier de 16 % des PV max pour le groupe pendant 20 s. Niveaux : 5 +15 % de DÉF, 10 +10 % de soins reçus. Set de groupe (Mantra de sprint à la place dans les failles au sol)." },
+          "why": "Bouclier de 16 % des PV max pour le groupe pendant 20 s. Niveaux : 5 +15 % de DÉF, 10 +10 % de soins reçus. Set de groupe." },
         { "name": "Bénédiction protectrice", "kind": "Stigma", "role": "PV max (JcJ solo)", "priority": { "PvE": 0.3, "PvP": 0.8 }, "target": { "PvE": 1, "PvP": 15 },
           "why": "+5,4 % de PV max pendant 2 min et soin immédiat. Niveaux : 5 +10 % de RÉS aux altérations, 15 Promesse du vent ×1,5, 20 +10 % de soins reçus. Niveau 15 dans le set JcJ solo." },
         { "name": "Coup fracassant", "kind": "Stigma", "role": "Baisse de DÉF (JcJ solo)", "priority": { "PvE": 0.25, "PvP": 0.75 }, "target": { "PvE": 1, "PvP": 1 },
-          "why": "Stigma distinct de l'attaque de base du même nom : 218 % d'ATQ et −30 % de DÉF pour la cible pendant 5 s. Niveau 1 dans le set JcJ solo (Mantra de sprint à la place en arène)." },
+          "why": "Stigma distinct de l'attaque de base du même nom : 218 % d'ATQ et −30 % de DÉF pour la cible pendant 5 s. Niveau 1 dans le set JcJ solo." },
         { "name": "Sceau de contrainte", "kind": "Stigma", "role": "Entrave (JcJ)", "priority": { "PvE": 0.15, "PvP": 0.55 }, "target": { "PvE": 1, "PvP": 5 },
           "why": "175 % d'ATQ sur 4 cibles et 50 % de chance d'entraver : alternative à Rage de Marchutan en JcJ, à ignorer en JcE." },
         { "name": "Extinction ardente", "kind": "Stigma", "role": "Zone + renversement", "priority": { "PvE": 0.35, "PvP": 0.4 }, "target": { "PvE": 1, "PvP": 1 },
@@ -1298,14 +1298,14 @@
         "Corps à corps de face, aux gantelets : tout passe par le Déchaînement. Monte à 100 de rage (Frappe successive, Poing explosif, Blocage ciblé, Fureur), lance Déchaînement et garde-le allumé : Poing explosif rend la rage que le Déchaînement consomme. Hors Déchaînement, tes dégâts sont faibles.",
         "Stats : ATQ, Boost de DGT et CRIT d'abord (Poing enchaîné part sur un critique hors Déchaînement), puis réduction de recharge et VIT de combat (les Coréens visent 42 % de réduction et 117 % de VIT de combat), Coup puissant et Boost de DGT d'arme. Reste de face : Domination et Percée frontale ne comptent que de face, l'attaque dans le dos ne sert à rien. Les PM se changent en PV (Conversion mentale).",
         "Au niveau 45 sur Global : 203 points de compétence montent 9 compétences sur 22 au niveau 10, et 29 points de stigma un seul stigma au niveau 13 : monte d'abord Coup de pied volant, Déchaînement, Poing enchaîné, Poing explosif et Coup ascendant, Domination et Boost du déchaînement, puis Fureur en stigma.",
-        "Stigmas JcE (5 emplacements) : Fureur, Clone, Fracture, Blocage ciblé, puis Entaille déferlante ou Pleine puissance. JcJ : Fureur, Clone, Blocage sanguin, Imparable, Blocage ciblé.",
+        "Stigmas JcE (6 emplacements depuis le 23/12) : Fureur, Clone, Fracture, Blocage ciblé, Entaille déferlante et Pleine puissance. JcJ : Fureur, Clone, Blocage sanguin, Imparable, Blocage ciblé.",
         "Daevanion (meilleurs Pugilistes coréens) : niveaux de Domination, Boost du déchaînement, Percée frontale, Maintien de la ligne et Conversion mentale sur les cases de passifs ; un niveau sur chaque active ; ATQ, CRIT, VIT de combat et réduction de recharge sur les cases de stats.",
-        "Refonte du 11/11 (Corée), en jeu sur Global depuis l'arrivée de la classe le 16/12 (vérifié le 17/12 sur shugo.gg) : Coup ascendant à 10 s, Blocage ciblé à 10 s, Pleine puissance à 60 s, Déchaînement à 15 s ; Coup puissant au sol et Coup de pied balayé donnent Esprit combatif (3 s, +150 % sur Coup ascendant et Poing explosif)."
+        "Refonte du 11/11 (Corée), en jeu sur Global depuis l'arrivée de la classe le 16/12 (vérifié le 17/12 sur shugo.gg) : Coup ascendant à 10 s, Blocage ciblé à 10 s, Pleine puissance à 60 s, Déchaînement à 15 s ; Coup puissant au sol et Coup de pied balayé donnent Esprit combatif (3 s, +120 % sur Coup ascendant et Poing explosif depuis le 23/12, +150 % avant). Notes du 23/12, en JcE : Coup de pied volant +10 %, Coup puissant au sol +20 %, Pleine puissance -15 %."
       ],
       "skillsSource": "Pugiliste, 16/12/2026 : noms et types de la fiche officielle ; recharges et % d'ATQ d'aion2data.com (https://aion2data.com/classes/brawler, fichiers du jeu Global) ; ordre des compétences, stigmas et Daevanion des 50 meilleurs Pugilistes coréens (shugo.gg, 16/11) ; rotation, stats visées et mécaniques du guide coréen d'aion2.run (sources Inven, arca.live, aion2tool). Version coréenne (niveau 55, 9 stigmas) : priorités à valider sur Global avec le relevé du jeudi.",
       "designed": {
-        "summary": "Depuis la refonte (Corée le 11/11, sur Global avec la classe le 16/12), tout tourne autour d'Esprit combatif : Coup puissant au sol, ou Coup de pied balayé après un Blocage ciblé, donnent 3 s pendant lesquelles Coup ascendant et Poing explosif font +150 %. Le build monte ces deux attaques, leurs deux déclencheurs et Blocage ciblé (au niveau 15, il remet la paire à zéro), garde Pleine puissance pour le burst (60 s), et met au niveau 10 les passifs qui ajoutent des dégâts à chaque coup.",
-        "method": "Recharges relevées en jeu le 17/12/2026 (shugo.gg) et % d'ATQ d'aion2data.com (fichiers du jeu Global, actives au niveau 10, stigmas au niveau 20) : dégâts par seconde = % d'ATQ ÷ temps de recharge (× nombre de cibles), +150 % sous Esprit combatif, pondérés par leurs conditions (blocage, déséquilibre, rage pleine) ; effets déclenchés par les coups comptés à environ 2 coups par seconde. Rotation alignée sur le guide u4n du 17/12 (d'après celui de Wellsy). Comparé aux niveaux de passifs des 8 Pugilistes EU à la plus forte puissance de combat (17/12).",
+        "summary": "Depuis la refonte (Corée le 11/11, sur Global avec la classe le 16/12), tout tourne autour d'Esprit combatif : Coup puissant au sol, ou Coup de pied balayé après un Blocage ciblé, donnent 3 s pendant lesquelles Coup ascendant et Poing explosif font +120 %. Le build monte ces deux attaques, leurs deux déclencheurs et Blocage ciblé (au niveau 15, il remet la paire à zéro), garde Pleine puissance pour le burst (60 s), et met au niveau 10 les passifs qui ajoutent des dégâts à chaque coup.",
+        "method": "Recharges relevées en jeu le 17/12/2026 (shugo.gg) et % d'ATQ d'aion2data.com (fichiers du jeu Global, actives au niveau 10, stigmas au niveau 20) : dégâts par seconde = % d'ATQ ÷ temps de recharge (× nombre de cibles), +120 % sous Esprit combatif, pondérés par leurs conditions (blocage, déséquilibre, rage pleine) ; effets déclenchés par les coups comptés à environ 2 coups par seconde. Rotation alignée sur le guide u4n du 17/12 (d'après celui de Wellsy). Comparé aux niveaux de passifs des 8 Pugilistes EU à la plus forte puissance de combat (17/12).",
         "skills": [
           {
             "name": "Coup ascendant",
@@ -1319,7 +1319,7 @@
               "PvE": 10,
               "PvP": 10
             },
-            "why": "10 s de recharge depuis la refonte (30 s avant) : 540 % d'ATQ sur 4 cibles toutes les 10 s, 54 % d'ATQ par seconde, et 135 % sous Esprit combatif (+150 %). Avec Poing explosif, c'est le cœur des dégâts de la classe."
+            "why": "10 s de recharge depuis la refonte (30 s avant) : 540 % d'ATQ sur 4 cibles toutes les 10 s, 54 % d'ATQ par seconde, et 119 % sous Esprit combatif (+120 %). Avec Poing explosif, c'est le cœur des dégâts de la classe."
           },
           {
             "name": "Poing explosif",
@@ -1333,7 +1333,7 @@
               "PvE": 10,
               "PvP": 8
             },
-            "why": "405 % d'ATQ sur 4 cibles toutes les 10 s (40 % par seconde), +150 % sous Esprit combatif, et 100 à 300 de rage par coup : c'est lui qui garde le Déchaînement allumé."
+            "why": "405 % d'ATQ sur 4 cibles toutes les 10 s (40 % par seconde), +120 % sous Esprit combatif, et 100 à 300 de rage par coup : c'est lui qui garde le Déchaînement allumé."
           },
           {
             "name": "Coup puissant au sol",
@@ -1347,7 +1347,7 @@
               "PvE": 10,
               "PvP": 10
             },
-            "why": "Ses propres dégâts sont modestes (150 % d'ATQ sur 4 cibles toutes les 15 s), mais s'il touche il donne Esprit combatif pendant 3 s : Coup ascendant et Poing explosif font alors environ 1 400 % d'ATQ de plus. C'est ton burst quand le boss n'a rien à bloquer. Au niveau 16 (Daevanion et équipement), une utilisation de plus."
+            "why": "Ses propres dégâts sont modestes (150 % d'ATQ sur 4 cibles toutes les 15 s), mais s'il touche il donne Esprit combatif pendant 3 s : Coup ascendant et Poing explosif font alors environ 1 130 % d'ATQ de plus. C'est ton burst quand le boss n'a rien à bloquer. Au niveau 16 (Daevanion et équipement), une utilisation de plus."
           },
           {
             "name": "Coup de pied balayé",
@@ -1506,7 +1506,7 @@
                   "Poing explosif",
                   "Pleine puissance"
                 ],
-                "note": "Colle-toi au boss d'abord (Tourbillon s'il est loin). Fureur (90 % de rage), Clone, Fracture et Déchaînement. Coup puissant au sol doit toucher : il donne Esprit combatif 3 s, et Coup ascendant puis Poing explosif partent tout de suite à +150 %. Pleine puissance derrière, rage pleine."
+                "note": "Colle-toi au boss d'abord (Tourbillon s'il est loin). Fureur (90 % de rage), Clone, Fracture et Déchaînement. Coup puissant au sol doit toucher : il donne Esprit combatif 3 s, et Coup ascendant puis Poing explosif partent tout de suite à +120 %. Pleine puissance derrière, rage pleine."
               },
               {
                 "name": "Burst sur blocage",
@@ -1583,10 +1583,10 @@
           }
         },
         "differences": [
-          "Coup puissant au sol monte (0,90 et niveau 10, contre 0,60 et 8) : il donne Esprit combatif, donc +150 % sur Coup ascendant et Poing explosif.",
+          "Coup puissant au sol monte (0,90 et niveau 10, contre 0,60 et 8) : il donne Esprit combatif, donc +120 % sur Coup ascendant et Poing explosif.",
           "Coup de pied balayé monte fort (0,90 et niveau 10, contre 0,40 et 4) : 600 % d'ATQ et Esprit combatif derrière chaque Blocage ciblé, et c'est la compétence où un point rapporte le plus.",
           "Blocage ciblé devient le premier stigma à monter (0,95 et niveau 15, contre 0,80 et 5) : sa spécialisation de niveau 15 remet Coup ascendant et Poing explosif à zéro.",
-          "Coup ascendant et Poing explosif à 1 (contre 0,90 et 0,95) : 10 s de recharge chacun depuis la refonte, +150 % sous Esprit combatif.",
+          "Coup ascendant et Poing explosif à 1 (contre 0,90 et 0,95) : 10 s de recharge chacun depuis la refonte, +120 % sous Esprit combatif.",
           "Pleine puissance passe devant Entaille déferlante (0,90 et niveau 15, contre 0,65 et 5 ; Entaille déferlante tombe à 0,40) : 34 % d'ATQ par seconde avec 60 s de recharge, contre 3 %.",
           "Blocage sanguin entre dans les stigmas JcE et Clone recule (0,75 contre 0,35 ; 0,60 contre 0,90) : 11 % d'ATQ par seconde sans condition contre environ 4 %. Le guide u4n garde Clone : c'est là que le calcul s'en écarte.",
           "Allègement, Percée frontale et Rage colossale visent le niveau 10 (contre 2, 6 et 8) : des dégâts à chaque coup et un Déchaînement plus long, comme les 8 meilleurs Pugilistes EU du 17/12.",

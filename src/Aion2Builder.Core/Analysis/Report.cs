@@ -193,7 +193,7 @@ public sealed record SkillAdvice(
 /// </summary>
 public sealed record GearSkillBonus(string Slot, string Item, bool Arcana, string SkillName, int Levels, SkillAdvice? Skill, bool Useful, bool Strong, string Verdict);
 
-/// <summary>Stigma : niveau monté avec des fragments, 4 emplacements, échange gratuit.</summary>
+/// <summary>Stigma : niveau monté avec des fragments, 6 emplacements au niveau 45, échange gratuit.</summary>
 public sealed record StigmaAdvice(SkillInfo Skill, string Role, string Why, bool Known, bool Unverified, double Priority,
     bool Recommended, int Target, int ShardsToTarget)
 {
