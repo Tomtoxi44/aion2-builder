@@ -718,20 +718,20 @@
         "method": "Données des sorts au niveau 1 (metabot.gg) : dégâts par seconde = % d'ATQ ÷ temps de recharge (× nombre de cibles), pondérés par leurs conditions (marque de feu pour Flamme explosive, cible gelée pour Gel explosif, cible déséquilibrée) ; buffs comptés par leur temps actif ; coût en PM pris en compte (Robe de la terre et Grâce d'amélioration demandent des PM hauts). Sans guide ni profil de joueur.",
         "skills": [
           { "name": "Chaîne de glace", "kind": "Active", "role": "Zone sans recharge (packs)", "priority": { "PvE": 0.6, "PvP": 0.55 }, "target": { "PvE": 8, "PvP": 6 },
-            "why": "92,5 % d'ATQ sur 4 cibles, sans recharge, pour 120 PM : sur un pack, 3,7 fois les dégâts de Flèche de feu (63 % sur une cible). À alterner avec Flèche de feu, qui rend 100 PM, pour garder tes PM au-dessus de 50 %." },
+            "why": "92,5 % d'ATQ sur 4 cibles, sans recharge, pour 120 PM : sur un pack, 3,5 fois les dégâts de Flèche de feu (66 % sur une cible). À alterner avec Flèche de feu, qui rend 100 PM, pour garder tes PM au-dessus de 50 %." },
           { "name": "Vœu de concentration", "kind": "Active", "role": "Buff d'ATQ (17 % du temps)", "priority": { "PvE": 0.85, "PvP": 0.85 }, "target": { "PvE": 10, "PvP": 10 },
             "why": "+10 % d'ATQ pendant 10 s toutes les 60 s : en moyenne environ +1,7 % d'ATQ. Il reste au niveau 10 pour sa spécialisation 16 (−10 s sur toutes les recharges), mais il passe derrière Flamme explosive et Harpon de feu." },
           { "name": "Rafale de flammes", "kind": "Active", "role": "Dégâts sur cible déséquilibrée", "priority": { "PvE": 0.45, "PvP": 0.3 }, "target": { "PvE": 5, "PvP": 3 },
             "why": "82,5 % d'ATQ, et seulement sur une cible déséquilibrée : quelques secondes par combat de boss. Les points servent plus à Chaîne de glace." },
           { "name": "Vent glacial", "kind": "Active", "role": "Zone + immobilisation", "priority": { "PvE": 0.9, "PvP": 0.8 }, "target": { "PvE": 10, "PvP": 10 },
-            "why": "232 % d'ATQ sur 4 cibles toutes les 15 s : environ 62 % d'ATQ par seconde sur un pack, le meilleur sort de zone du Sorcier après Feu de l'enfer." }
+            "why": "186 % d'ATQ sur 4 cibles toutes les 15 s en JcE (−20 % depuis le 23/12) : environ 50 % d'ATQ par seconde sur un pack, le meilleur sort de zone sans condition du Sorcier après Feu de l'enfer." }
         ],
         "play": {
           "PvE": {
             "rotation": [
-              { "name": "Ouverture", "steps": ["Amélioration des éléments", "Vœu de concentration", "Entrave d'hiver", "Feu de l'enfer", "Explosion à retardement"], "note": "Feu de l'enfer chargé pendant les 5 s de +20 % d'Entrave d'hiver : 1 018 % d'ATQ sur 4 cibles." },
+              { "name": "Ouverture", "steps": ["Amélioration des éléments", "Vœu de concentration", "Entrave d'hiver", "Feu de l'enfer", "Explosion à retardement"], "note": "Feu de l'enfer chargé pendant les 5 s de +20 % d'Entrave d'hiver : 814 % d'ATQ sur 4 cibles (1 018 % avant le 23/12)." },
               { "name": "Boucle de 5 s", "steps": ["Flamme explosive", "Harpon de feu", "Flèche de feu"], "note": "Les deux sorts à 5 s de recharge font l'essentiel : 193 % et 192,5 % d'ATQ, soit environ 38 % par seconde chacun." },
-              { "name": "Packs", "steps": ["Vent glacial", "Rideau de feu", "Tempête de givre", "Chaîne de glace"], "note": "Vent glacial (232 % × 4) puis les zones de stigmas ; Chaîne de glace tant que les PM restent au-dessus de 50 %." }
+              { "name": "Packs", "steps": ["Vent glacial", "Rideau de feu", "Tempête de givre", "Chaîne de glace"], "note": "Vent glacial (186 % × 4) puis les zones de stigmas ; Chaîne de glace tant que les PM restent au-dessus de 50 %." }
             ],
             "tips": ["PM au-dessus de 50 % : Robe de la terre donne +105 CRIT, Grâce d'amélioration +20 % de dégâts JcE (sous 25 % de PM, plus rien).", "Flèche de feu rend 100 PM : à placer dès que les PM baissent.", "Feu de l'enfer toujours chargé à 3, dans la fenêtre d'Entrave d'hiver."]
           },
@@ -747,7 +747,7 @@
           "Chaîne de glace monte (0,60 contre 0,45) : 92,5 % d'ATQ sur 4 cibles sans recharge, nettement mieux que Flèche de feu sur un pack.",
           "Vœu de concentration baisse un peu (0,85 contre 0,95) : +10 % d'ATQ actif 17 % du temps ; il reste au niveau 10 pour sa spécialisation 16.",
           "Rafale de flammes baisse (0,45 contre 0,60) : seulement pendant le déséquilibre.",
-          "Vent glacial monte un peu (0,90 contre 0,85) : 232 % sur 4 cibles toutes les 15 s, le meilleur sort de zone après Feu de l'enfer.",
+          "Vent glacial monte un peu (0,90 contre 0,85) : 186 % sur 4 cibles toutes les 15 s, le meilleur sort de zone sans condition après Feu de l'enfer.",
           "Stigmas : même set que les joueurs, le calcul arrive au même ordre."
         ]
       },
@@ -765,13 +765,13 @@
         { "name": "Flèche de feu", "kind": "Active", "role": "Attaque de base / PM", "priority": { "PvE": 0.9, "PvP": 0.8 }, "target": { "PvE": 10, "PvP": 10 },
           "why": "Attaque sans recharge quand tout le reste est en recharge, rend 100 PM. Spécialisations : 8 multi-coups (ou +20 % de PM rendus les premiers jours), 12 +5 % de Boost de DGT de feu, 16 remet à zéro la recharge de Flamme explosive." },
         { "name": "Vent glacial", "kind": "Active", "role": "Zone + immobilisation", "priority": { "PvE": 0.85, "PvP": 0.8 }, "target": { "PvE": 10, "PvP": 10 },
-          "why": "Vent glacial de 2 s sur une cible : 232 % d'ATQ sur 4 ennemis, immobilise (recharge 15 s). Spécialisations : 12 ignore Blocage et Esquive et touche en critique, 16 −1 s sur Gel. Dans la ligne principale avec Flamme explosive et Harpon de feu." },
+          "why": "Vent glacial de 2 s sur une cible : 186 % d'ATQ sur 4 ennemis en JcE, immobilise (recharge 15 s). Spécialisations : 12 ignore Blocage et Esquive et touche en critique, 16 −1 s sur Gel. Dans la ligne principale avec Flamme explosive et Harpon de feu." },
         { "name": "Rafale de flammes", "kind": "Active", "role": "Dégâts sur cible déséquilibrée", "priority": { "PvE": 0.6, "PvP": 0.3 }, "target": { "PvE": 8, "PvP": 3 },
           "why": "Seulement sur une cible déséquilibrée : sur une touche à part. Spécialisations : 8 utilisable en mouvement, 12 multi-coups. Le Daevanion JcE lui donne +4 niveaux ; niveau 12 suffit selon un guide." },
         { "name": "Chaîne de glace", "kind": "Active", "role": "Zone de montée de niveau", "priority": { "PvE": 0.45, "PvP": 0.55 }, "target": { "PvE": 6, "PvP": 6 },
           "why": "92 % d'ATQ sur 4 cibles et ralentissement : pratique pour monter de niveau. En fin de jeu, retirée de la barre par certains joueurs, gardée au niveau 12 par d'autres (spécialisation 12 : −1 s sur Entrave d'hiver)." },
         { "name": "Gel", "kind": "Active", "role": "Gel de zone", "priority": { "PvE": 0.3, "PvP": 0.75 }, "target": { "PvE": 3, "PvP": 10 },
-          "why": "94 % d'ATQ sur 4 cibles et 50 % de chance de geler (recharge 30 s). JcE : surtout pour monter de niveau, retiré de la barre en fin de jeu par un joueur testé. JcJ : contrôle, et +4 niveaux par le Daevanion JcJ." },
+          "why": "113 % d'ATQ sur 4 cibles en JcE (+20 % depuis le 23/12) et 50 % de chance de geler (recharge 30 s). JcE : surtout pour monter de niveau, retiré de la barre en fin de jeu par un joueur testé. JcJ : contrôle, et +4 niveaux par le Daevanion JcJ." },
         { "name": "Gel explosif", "kind": "Active", "role": "Dégâts sur cible gelée", "priority": { "PvE": 0.3, "PvP": 0.6 }, "target": { "PvE": 3, "PvP": 8 },
           "why": "Seulement sur une cible gelée (155 % d'ATQ sur 4 cibles). En JcE, les tests donnent de +0,8 % à −3 % de dégâts : à ignorer. En JcJ, prolonge le combo après Gel." },
         { "name": "Dissipation de choc", "kind": "Active", "role": "Libération des contrôles (emplacement fixe)", "priority": { "PvE": 0.45, "PvP": 1.0 }, "target": { "PvE": 8, "PvP": 8 },
@@ -801,7 +801,7 @@
         { "name": "Amélioration des éléments", "kind": "Stigma", "role": "Buff principal (feu et eau)", "priority": { "PvE": 1.0, "PvP": 0.95 }, "target": { "PvE": 20, "PvP": 15 },
           "why": "+20 % d'ATQ de feu et d'eau pendant 10 s (recharge 1 min). Niveaux : 5 +200 Précision, 10 Robe de flamme ×1,5, 15 Grâce d'amélioration ×1,5, 20 +10 % d'ATQ de feu et d'eau. Le stigma à pousser au niveau 20 ; présent dans les sets JcE et d'arène." },
         { "name": "Explosion à retardement", "kind": "Stigma", "role": "Dégâts + cible vulnérable", "priority": { "PvE": 0.9, "PvP": 0.5 }, "target": { "PvE": 10, "PvP": 5 },
-          "why": "189 % d'ATQ après 4 s ; pendant ce délai la cible subit +15 % de tes dégâts. Niveaux : 5 rend 200 PM, 10 −10 s de recharge, 15 devient une zone. Lancé juste avant Entrave d'hiver." },
+          "why": "208 % d'ATQ en JcE après 4 s ; pendant ce délai la cible subit +15 % de tes dégâts. Niveaux : 5 rend 200 PM, 10 −10 s de recharge, 15 devient une zone. Lancé juste avant Entrave d'hiver." },
         { "name": "Rideau de feu", "kind": "Stigma", "role": "Zone de feu", "priority": { "PvE": 0.85, "PvP": 0.4 }, "target": { "PvE": 10, "PvP": 5 },
           "why": "Mur de feu de 3 s : 220 % d'ATQ sur 4 ennemis dans une bande de 10 m. Niveaux : 5 braises renforcées, 10 +2 m de largeur, 15 +2 s. À garder au moins au niveau 5." },
         { "name": "Tempête de givre", "kind": "Stigma", "role": "Zone d'eau + ralentissement", "priority": { "PvE": 0.8, "PvP": 0.4 }, "target": { "PvE": 10, "PvP": 5 },
@@ -1093,7 +1093,7 @@
         { "name": "Lumière de protection", "kind": "Stigma", "role": "Aura de groupe (Boost et Tolérance)", "priority": { "PvE": 0.85, "PvP": 0.95 }, "target": { "PvE": 15, "PvP": 20 },
           "why": "Interrupteur : +10,5 % de Boost et de Tolérance aux DGT JcE (+5,25 % JcJ) pour toi et les alliés proches ; à allumer une fois. Ne se cumule pas avec le mantra d'un Aède : avec un Aède dans le groupe, remplace-la (Appel de résurrection ou Absolution). Niveaux : 5 +10 % de soins reçus, 10 +100 Précision, 15 +10 % de PV, 20 +10 % de Coup parfait." },
         { "name": "Aura noble", "kind": "Stigma", "role": "Orbe qui attaque avec toi", "priority": { "PvE": 0.8, "PvP": 0.2 }, "target": { "PvE": 15, "PvP": 1 },
-          "why": "Orbe de 5 min qui attaque avec toi (88 % d'ATQ). Niveaux : 5 +200 CRIT de l'aura, 10 dégâts en plus sur les cibles sous Sceau d'affaiblissement, 15 +30 % contre les cibles immunisées aux contrôles. Niveau 13 à 15 sans Aède, 20 avec un Aède." },
+          "why": "Orbe de 5 min qui attaque avec toi (132 % d'ATQ en JcE, +50 % depuis le 23/12). Niveaux : 5 +200 CRIT de l'aura, 10 dégâts en plus sur les cibles sous Sceau d'affaiblissement, 15 +30 % contre les cibles immunisées aux contrôles. Niveau 13 à 15 sans Aède, 20 avec un Aède." },
         { "name": "Pouvoir de Yustiel", "kind": "Stigma", "role": "Tolérance de groupe (JcJ)", "priority": { "PvE": 0.35, "PvP": 0.85 }, "target": { "PvE": 5, "PvP": 15 },
           "why": "+20 % de Tolérance aux DGT JcE (+10 % JcJ) pendant 10 s pour le groupe. Niveaux : 5 bouclier de 10 % des PV, 10 +100 Blocage et Esquive, 15 +20 % de RÉS aux altérations. Niveau 15 dans le set JcJ." },
         { "name": "Voix de l'anéantissement", "kind": "Stigma", "role": "Dégâts de zone + retrait des boucliers", "priority": { "PvE": 0.3, "PvP": 0.7 }, "target": { "PvE": 1, "PvP": 10 },
@@ -1347,7 +1347,7 @@
               "PvE": 10,
               "PvP": 10
             },
-            "why": "Ses propres dégâts sont modestes (150 % d'ATQ sur 4 cibles toutes les 15 s), mais s'il touche il donne Esprit combatif pendant 3 s : Coup ascendant et Poing explosif font alors environ 1 130 % d'ATQ de plus. C'est ton burst quand le boss n'a rien à bloquer. Au niveau 16 (Daevanion et équipement), une utilisation de plus."
+            "why": "Ses propres dégâts sont modestes (180 % d'ATQ sur 4 cibles toutes les 15 s en JcE), mais s'il touche il donne Esprit combatif pendant 3 s : Coup ascendant et Poing explosif font alors environ 1 130 % d'ATQ de plus. C'est ton burst quand le boss n'a rien à bloquer. Au niveau 16 (Daevanion et équipement), une utilisation de plus."
           },
           {
             "name": "Coup de pied balayé",
@@ -1375,7 +1375,7 @@
               "PvE": 4,
               "PvP": 5
             },
-            "why": "3 × 45,6 % d'ATQ et 30 de rage par lancer : utile pour atteindre 100 de rage avant le premier Déchaînement. Ensuite, Fureur (90 %), Poing explosif (jusqu'à 300) et Blocage ciblé (205) remplissent la rage. Elle frappe moins fort que Coup de pied volant (136,8 % contre 225 %), et c'est l'active où un point rapporte le moins (41 par point)."
+            "why": "3 × 45,6 % d'ATQ et 30 de rage par lancer : utile pour atteindre 100 de rage avant le premier Déchaînement. Ensuite, Fureur (90 %), Poing explosif (jusqu'à 300) et Blocage ciblé (205) remplissent la rage. Elle frappe moins fort que Coup de pied volant (136,8 % contre 248 % en JcE), et c'est l'active où un point rapporte le moins (41 par point)."
           },
           {
             "name": "Allègement",
@@ -1445,7 +1445,7 @@
               "PvE": 15,
               "PvP": 10
             },
-            "why": "Jusqu'à 2 062,5 % d'ATQ sur 4 cibles toutes les 60 s depuis la refonte (90 s avant), avec la rage pleine : 34 % d'ATQ par seconde sur un boss. Elle raccourcit aussi la recharge de Poing explosif et Coup ascendant (jusqu'à 100 % avec la rage pleine) et rend jusqu'à 50 % de rage. Au niveau 15 : 30 s de recharge en moins."
+            "why": "Jusqu'à 1 753 % d'ATQ sur 4 cibles toutes les 60 s en JcE (−15 % depuis le 23/12), avec la rage pleine : 29 % d'ATQ par seconde sur un boss. Elle raccourcit aussi la recharge de Poing explosif et Coup ascendant (jusqu'à 100 % avec la rage pleine) et rend jusqu'à 50 % de rage. Au niveau 15 : 30 s de recharge en moins."
           },
           {
             "name": "Blocage sanguin",
@@ -1587,7 +1587,7 @@
           "Coup de pied balayé monte fort (0,90 et niveau 10, contre 0,40 et 4) : 600 % d'ATQ et Esprit combatif derrière chaque Blocage ciblé, et c'est la compétence où un point rapporte le plus.",
           "Blocage ciblé devient le premier stigma à monter (0,95 et niveau 15, contre 0,80 et 5) : sa spécialisation de niveau 15 remet Coup ascendant et Poing explosif à zéro.",
           "Coup ascendant et Poing explosif à 1 (contre 0,90 et 0,95) : 10 s de recharge chacun depuis la refonte, +120 % sous Esprit combatif.",
-          "Pleine puissance passe devant Entaille déferlante (0,90 et niveau 15, contre 0,65 et 5 ; Entaille déferlante tombe à 0,40) : 34 % d'ATQ par seconde avec 60 s de recharge, contre 3 %.",
+          "Pleine puissance passe devant Entaille déferlante (0,90 et niveau 15, contre 0,65 et 5 ; Entaille déferlante tombe à 0,40) : 29 % d'ATQ par seconde avec 60 s de recharge, contre 3 %.",
           "Blocage sanguin entre dans les stigmas JcE et Clone recule (0,75 contre 0,35 ; 0,60 contre 0,90) : 11 % d'ATQ par seconde sans condition contre environ 4 %. Le guide u4n garde Clone : c'est là que le calcul s'en écarte.",
           "Allègement, Percée frontale et Rage colossale visent le niveau 10 (contre 2, 6 et 8) : des dégâts à chaque coup et un Déchaînement plus long, comme les 8 meilleurs Pugilistes EU du 17/12.",
           "Frappe successive baisse (0,50 contre 0,70) : elle ne sert qu'à la rage du premier Déchaînement."
@@ -1690,7 +1690,7 @@
             "PvE": 8,
             "PvP": 10
           },
-          "why": "150 % d'ATQ sur 4 cibles toutes les 15 s, étourdissement (sûr sur les monstres)."
+          "why": "180 % d'ATQ sur 4 cibles toutes les 15 s en JcE, étourdissement (sûr sur les monstres)."
         },
         {
           "name": "Rafale du typhon",
@@ -1984,7 +1984,7 @@
             "PvE": 5,
             "PvP": 10
           },
-          "why": "Vide la rage : 375 % d'ATQ à vide, jusqu'à 2 062,5 % rage pleine, sur 4 cibles. Le plus gros coup de la classe, 72 % des meilleurs le prennent."
+          "why": "Vide la rage : 319 % d'ATQ à vide, jusqu'à 1 753 % rage pleine, sur 4 cibles en JcE. Le plus gros coup de la classe, 72 % des meilleurs le prennent."
         },
         {
           "name": "Décharge d'énergie",
@@ -2126,7 +2126,7 @@
                 "Fureur",
                 "Pleine puissance"
               ],
-              "note": "Pleine puissance rage pleine, juste après Fureur, pour un coup jusqu'à 2 062 % d'ATQ."
+              "note": "Pleine puissance rage pleine, juste après Fureur, pour un coup jusqu'à 1 753 % d'ATQ."
             }
           ],
           "tips": [

@@ -1,4 +1,5 @@
 using Aion2Builder.GameData;
+using Aion2Builder.Model;
 
 namespace Aion2Builder.Analysis;
 
@@ -17,7 +18,8 @@ public sealed record RotationCast(string Name, int Casts, double Damage, bool Tr
 /// impossibles sur un boss sont écartés. Un sort sans dégâts n'est lancé que s'il ouvre un sort de la rotation (Blocage ciblé
 /// avant Coup de pied balayé) : il prend alors son tour. Seul buff compté : un sort renforcé par un autre lancé juste avant
 /// (Esprit combatif : Coup puissant au sol ou Coup de pied balayé, puis Coup ascendant et Poing explosif à +150 %) ; un sort
-/// peut aussi remettre à zéro la recharge d'autres (Blocage ciblé, blocage supposé réussi). Les données viennent de spells.json (niveau 1).
+/// peut aussi remettre à zéro la recharge d'autres (Blocage ciblé, blocage supposé réussi). Les données viennent de spells.json
+/// (niveau 1), équilibrage JcE du sort et baisse des dégâts JcJ compris (boss = false : JcJ).
 /// </summary>
 public static class RotationSimulator
 {
@@ -65,7 +67,8 @@ public static class RotationSimulator
         foreach (var opener in openers)
             if (order.FindIndex(s => s.Requires?.Any(r => Norm(r) == Norm(opener.Name)) == true) is >= 0 and var at)
                 order.Insert(at, opener);
-        double Hit(SpellData s) => s.Coef * Math.Min(targets, s.Targets);
+        var mode = boss ? GameMode.PvE : GameMode.PvP;
+        double Hit(SpellData s) => s.CoefFor(mode) * Math.Min(targets, s.Targets);
         var withCooldown = order.Where(s => s.Cooldown > 0).ToList();
         var fillers = order.Where(s => s.Cooldown <= 0).ToList();
         if (fillers.Count == 0 && spells.Where(s => s.Kind == "Active" && s.Cooldown <= 0 && s.Coef > 0 && s.Boss && s.Requires is null && s.TriggeredBy is null)

@@ -179,7 +179,7 @@ public sealed class CombatAnalyzer(GameDatabase db)
         if (unseen.Count > 0 && log.Complete)
             findings.Add(new Finding(Area.Skills, Severity.Important, $"Jamais lancé{(unseen.Count > 1 ? "s" : "")} : {string.Join(", ", unseen)}",
                 string.Join(" · ", unseen.Select(n => expected.First(s => s.Name == n)).Select(s =>
-                    $"{s.Name} : dans ta rotation {mode}{(s.Coef > 0 ? $", {s.Coef:0} % d'ATQ" : "")}{(PossibleFor(s.Cooldown) is { } m ? $", jusqu'à {m} lancer{(m > 1 ? "s" : "")} en {seconds}" : "")}")),
+                    $"{s.Name} : dans ta rotation {mode}{(s.Coef > 0 ? $", {s.CoefFor(p.Mode):0} % d'ATQ" : "")}{(PossibleFor(s.Cooldown) is { } m ? $", jusqu'à {m} lancer{(m > 1 ? "s" : "")} en {seconds}" : "")}")),
                 $"{(unseen.Count > 1 ? "Ajoute-les" : "Ajoute-le")} à ta rotation (écran Build).", 65));
         else if (!log.Complete && log.SkillCount > 0)
             findings.Add(new Finding(Area.Skills, Severity.Info, $"Liste partielle : {log.Skills.Count} sorts lus sur {log.SkillCount}",
@@ -223,7 +223,7 @@ public sealed class CombatAnalyzer(GameDatabase db)
                 findings.Add(new Finding(Area.Skills, Severity.Advice, $"Combo « {spell.Name} » : {done} fois sur {openings.Count} occasions",
                     $"« {spell.Name} » ne part que dans les {spell.Within:0} s après {string.Join(" ou ", spell.Requires!)} : " +
                     $"{openings.Count - done} occasion{(openings.Count - done > 1 ? "s" : "")} perdue{(openings.Count - done > 1 ? "s" : "")}" +
-                    (spell.Coef > 0 ? $" ({spell.Coef:0} % d'ATQ chacune)." : "."),
+                    (spell.Coef > 0 ? $" ({spell.CoefFor(p.Mode):0} % d'ATQ chacune)." : "."),
                     $"Enchaîne « {spell.Name} » juste après « {spell.Requires![0]} ».", 55));
             }
             // Pauses entre deux lancers (un lancer dure environ 1 s ; au-delà de 2,5 s, la rotation s'arrête).

@@ -3448,11 +3448,12 @@ sealed partial class ScreenViews(GameDatabase db, AdviceReport r, PlayerInputs i
             // Données du sort (niveau 1, metabot.gg) : recharge, % d'ATQ, cibles, et ce que ça représente par seconde.
             if (db.Spell(a.Skill.Id) is { Coef: > 0 } spell)
             {
-                var perSecond = spell.Cooldown > 0 ? spell.Coef / spell.Cooldown : 0;
+                var coef = spell.CoefFor(r.Mode);
+                var perSecond = spell.Cooldown > 0 ? coef / spell.Cooldown : 0;
                 body.Children.Add(KeyValue(
                 [
                     ("recharge", spell.Cooldown > 0 ? $"{Fmt.Num(spell.Cooldown)} s" : "aucune", null),
-                    ("dégâts", $"{Fmt.Num(spell.Coef)} % d'ATQ{(spell.Targets > 1 ? $" · jusqu'à {spell.Targets} cibles" : "")}", null),
+                    ("dégâts", $"{Fmt.Num(coef)} % d'ATQ{(spell.Targets > 1 ? $" · jusqu'à {spell.Targets} cibles" : "")}", null),
                     ("par seconde", perSecond > 0 ? $"{Fmt.Num(perSecond)} % d'ATQ sur une cible" : "sans recharge : limitée par le temps de lancer et les PM", Tok.Text2),
                 ]));
             }
@@ -4756,8 +4757,8 @@ sealed partial class ScreenViews(GameDatabase db, AdviceReport r, PlayerInputs i
         var targets = s.RotationTargets;
         var sims = new[]
         {
-            ("Rotation des joueurs", RotationSimulator.Run(db, cls.Code, RotationSimulator.Priority(cls.Play.GetValueOrDefault(r.Mode)), 120, targets)),
-            ("Rotation conçue", RotationSimulator.Run(db, cls.Code, RotationSimulator.Priority(cls.Designed?.Play.GetValueOrDefault(r.Mode)), 120, targets)),
+            ("Rotation des joueurs", RotationSimulator.Run(db, cls.Code, RotationSimulator.Priority(cls.Play.GetValueOrDefault(r.Mode)), 120, targets, boss: r.Mode != GameMode.PvP)),
+            ("Rotation conçue", RotationSimulator.Run(db, cls.Code, RotationSimulator.Priority(cls.Designed?.Play.GetValueOrDefault(r.Mode)), 120, targets, boss: r.Mode != GameMode.PvP)),
         };
         Control? rotations = null;
         if (sims.Any(x => x.Item2.Damage > 0))
@@ -4801,7 +4802,7 @@ sealed partial class ScreenViews(GameDatabase db, AdviceReport r, PlayerInputs i
                     Card(ColumnsSpaced("*,*", 28, cols[0], cols[1]), "Rotations simulées · 2 minutes", pick),
                     Expander("Comment c'est simulé", IsOpen("build:sim"), () => Toggle("build:sim"), () =>
                         T("Les sorts à recharge partent dans l'ordre de la rotation dès qu'ils sont prêts, le meilleur sort sans recharge entre deux ; 1 s par lancer, 2 s pour un sort chargé. Un sort sans dégâts n'est lancé que s'il en ouvre un (Blocage ciblé avant Coup de pied balayé). " +
-                          "Données des sorts au niveau 1, sans buffs, PM ni critiques : sert à comparer les ordres de priorité, pas à prédire tes dégâts.", 12, Tok.Text2, wrap: true)
+                          "Données des sorts au niveau 1, équilibrage du 23/12 compris (en JcJ, dégâts comptés à moitié), sans PM ni critiques : sert à comparer les ordres de priorité, pas à prédire tes dégâts.", 12, Tok.Text2, wrap: true)
                             .WithLineHeight(1.45).WithMargin(22, 0, 0, 0)),
                 },
             };

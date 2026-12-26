@@ -679,6 +679,12 @@ public sealed record SpellData
     public string Kind { get; init; } = "";
     public double Cooldown { get; init; }
     public double Coef { get; init; }
+    /// <summary>Équilibrage qui ne touche que les dégâts JcE (0,8 = −20 %) : <see cref="Coef"/> reste la valeur de base.</summary>
+    public double PveFactor { get; init; } = 1;
+    /// <summary>Dégâts JcJ de toutes les classes : environ −50 % depuis les notes du 23/12/2026.</summary>
+    public const double PvpFactor = 0.5;
+    /// <summary>% d'ATQ réellement infligé dans ce mode, équilibrage compris.</summary>
+    public double CoefFor(GameMode mode) => Coef * (mode == GameMode.PvP ? PvpFactor : PveFactor);
     public int Targets { get; init; } = 1;
     /// <summary>Simulation : le sort ne part que si l'un de ces sorts a été lancé dans les <see cref="Within"/> secondes.</summary>
     public List<string>? Requires { get; init; }
