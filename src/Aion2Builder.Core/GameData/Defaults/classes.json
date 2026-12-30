@@ -1900,7 +1900,7 @@
             "PvE": 1,
             "PvP": 8
           },
-          "why": "RÉS aux altérations d'état +35 %, et 44 % des PV rendus sous 10 % de PV."
+          "why": "RÉS aux altérations d'état +35 %, et 44 % des PV rendus sous 10 % de PV. Depuis le 30/12 : la hausse de RÉS se cumule bien, jusqu'à 10 fois (elle restait bloquée à 1 cumul)."
         },
         {
           "name": "Fureur",

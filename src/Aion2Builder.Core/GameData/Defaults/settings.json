@@ -38,7 +38,7 @@
     "slots": 6,
     "maxLevel": 20,
     "shardCostByLevel": [1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 4, 4, 4, 4, 4, 8, 8, 8, 8, 8],
-    "shardSources": "Ascension, montées de niveau, boutique d'échange Abyssale (points Abyssaux), boutique Cauchemar, boutique du festival Shugo."
+    "shardSources": "Ascension, montées de niveau, boutique d'échange Abyssale (points Abyssaux ; onglet Outland depuis le 30/12 : 20 par perso, 40 le 06/01, 60 au plus le 13/01), boutique Cauchemar, boutique du festival Shugo."
   },
   "stats": {
     "categoryTolerance": 0.06,
