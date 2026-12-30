@@ -121,6 +121,9 @@ public sealed record PlayerInputs
     public int UnspentSkillPoints { get; init; }
     public int UnspentDaevanion { get; init; }
     public int UnspentAriel { get; init; }
+    /// <summary>Fragments de stigma pas encore utilisés, et achats uniques déjà faits (identifiants de <c>shardShops</c>).</summary>
+    public int ShardsInHand { get; init; }
+    public List<string> ShardsBought { get; init; } = [];
     public int UnspentAzphel { get; init; }
     /// <summary>Points du 7e plateau (Marchutan, saison 2) : ses propres cristaux, valables en JcE comme en JcJ.</summary>
     public int UnspentMarchutan { get; init; }

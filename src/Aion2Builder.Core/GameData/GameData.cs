@@ -400,12 +400,17 @@ public sealed record SkillSettings
     public double ChangeThreshold { get; init; } = 0.15;
 }
 
+/// <summary>Achat unique de fragments de stigma par personnage ; <see cref="From"/> : pas avant cette date (null : déjà en vente).</summary>
+public sealed record ShardShop(string Id, string Name, int Shards, DateOnly? From = null, string? Note = null);
+
 public sealed record StigmaSettings
 {
     public int Slots { get; init; } = 4;
     public int MaxLevel { get; init; } = 20;
     public List<int> ShardCostByLevel { get; init; } = [];
     public string ShardSources { get; init; } = "";
+    /// <summary>Fragments achetables une seule fois par personnage, boutique par boutique.</summary>
+    public List<ShardShop> ShardShops { get; init; } = [];
 
     /// <summary>Fragments nécessaires pour passer du niveau <paramref name="from"/> au niveau <paramref name="to"/>.</summary>
     public int ShardCost(int from, int to)

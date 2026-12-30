@@ -38,7 +38,16 @@
     "slots": 6,
     "maxLevel": 20,
     "shardCostByLevel": [1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 4, 4, 4, 4, 4, 8, 8, 8, 8, 8],
-    "shardSources": "Ascension, montées de niveau, boutique d'échange Abyssale (points Abyssaux ; onglet Outland depuis le 30/12 : 20 par perso, 40 le 06/01, 60 au plus le 13/01), boutique Cauchemar, boutique du festival Shugo."
+    "shardSources": "Ascension, montées de niveau, boutique d'échange Abyssale (points Abyssaux ; onglet Outland depuis le 30/12 : 20 par perso, 40 le 06/01, 60 au plus le 13/01), boutique Cauchemar, boutique du festival Shugo.",
+    "_shardShops": "Achats uniques par personnage (notes officielles). Quand une limite monte, ajouter une ligne pour la différence, avec sa date : les achats déjà cochés restent justes.",
+    "shardShops": [
+      { "id": "nightmare", "name": "Boutique Cauchemar", "shards": 70 },
+      { "id": "shugo", "name": "Festival des Shugos", "shards": 70 },
+      { "id": "breeze", "name": "Marchands de la Brise", "shards": 20, "note": "250 000 Kinah l'unité" },
+      { "id": "outland-1", "name": "Outland", "shards": 20, "note": "contre des « Wanderer's Coins »" },
+      { "id": "outland-2", "name": "Outland (2e semaine)", "shards": 20, "from": "2027-01-06", "note": "contre des « Wanderer's Coins »" },
+      { "id": "outland-3", "name": "Outland (3e semaine)", "shards": 20, "from": "2027-01-13", "note": "contre des « Wanderer's Coins »" }
+    ]
   },
   "stats": {
     "categoryTolerance": 0.06,

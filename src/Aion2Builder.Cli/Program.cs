@@ -199,7 +199,7 @@ static async Task<int> Advise(Args cli)
         Console.WriteLine($"Rapport Markdown : {Path.GetFullPath(mdPath)}");
         return 0;
     }
-    foreach (var r in reports) new ReportPrinter(db).Print(r);
+    foreach (var r in reports) new ReportPrinter(db, inputs).Print(r);
     return 0;
 }
 

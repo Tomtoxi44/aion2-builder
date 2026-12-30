@@ -3103,7 +3103,7 @@ sealed partial class ScreenViews(GameDatabase db, AdviceReport r, PlayerInputs i
             SkillPage.Moves => Page($"Compétences · déplacements · {Mode}", badge, sk.Moves.Count > 0
                 ? Card(SkillMoves(sk), "Pourquoi ces déplacements, compétence par compétence")
                 : Card(T("Rien à déplacer : tes points sont bien placés.", 13, Tok.Good), "Déplacements")),
-            SkillPage.Stigmas => Page($"Compétences · stigmas ({db.Settings.Stigmas.Slots} emplacements) · {Mode}", null, StigmasBlock(sk)),
+            SkillPage.Stigmas => Page($"Compétences · stigmas ({db.Settings.Stigmas.Slots} emplacements) · {Mode}", null, StigmasBlock(sk), ShardBudget(sk)),
             SkillPage.Specs => SpecsPage(),
             SkillPage.Macro => MacroPage(),
             SkillPage.Auras => AurasPage(),
@@ -3189,6 +3189,62 @@ sealed partial class ScreenViews(GameDatabase db, AdviceReport r, PlayerInputs i
             }
         }
         return new Border { BorderBrush = Tok.Border, BorderThickness = new Thickness(1), CornerRadius = new CornerRadius(Skin.Radius), ClipToBounds = true, Child = panel };
+    }
+
+    /// <summary>Fragments des boutiques : ce qu'il reste à acheter (à cocher), et le niveau de chaque stigma à chaque date.</summary>
+    Control? ShardBudget(SkillPlan sk)
+    {
+        var shops = db.Settings.Stigmas.ShardShops;
+        if (shops.Count == 0 || sk.Stigmas.All(x => !x.Recommended)) return null;
+        var plan = ShardPlanner.Plan(db, sk, inputs, DateOnly.FromDateTime(DateTime.Today));
+        var panel = new StackPanel { Spacing = 12 };
+
+        panel.Children.Add(T("Chaque boutique vend un nombre fixe de fragments par personnage, une seule fois. Clique sur celles où tu as déjà tout acheté : leurs fragments sortent du calcul.", 12, Tok.Text2, wrap: true));
+        var chips = new WrapPanel();
+        foreach (var shop in shops)
+        {
+            var bought = inputs.ShardsBought.Contains(shop.Id);
+            var date = shop.From is { } from && from > DateOnly.FromDateTime(DateTime.Today) ? $" · dès le {from:dd/MM}" : "";
+            var chip = Clickable(T($"{(bought ? "✓ " : "")}{shop.Name} · {shop.Shards}{date}", 12, bought ? Tok.Muted : Tok.Text, mono: true),
+                () => onInputs(inputs with { ShardsBought = bought ? inputs.ShardsBought.Where(id => id != shop.Id).ToList() : [.. inputs.ShardsBought, shop.Id] }),
+                bought ? null : Tok.HoverStrong, Tok.Hover, new Thickness(8, 3));
+            chip.CornerRadius = new CornerRadius(3);
+            chip.Margin = new Thickness(0, 0, 6, 6);
+            chips.Children.Add(Tip(chip, $"{(bought ? "Déjà acheté : clique pour le remettre à acheter" : "À acheter : clique quand c'est fait")}{(shop.Note is { } note ? $". {char.ToUpper(note[0])}{note[1..]}" : "")}."));
+        }
+        panel.Children.Add(chips);
+        panel.Children.Add(new StackPanel
+        {
+            Orientation = Orientation.Horizontal, Spacing = 6,
+            Children = { T("Déjà dans ton sac", 12, Tok.Muted), Stepper(inputs.ShardsInHand, v => onInputs(inputs with { ShardsInHand = v })), T("fragments", 12, Tok.Muted) },
+        });
+
+        // Une colonne par date : le niveau de chaque stigma avec tous les fragments disponibles ce jour-là.
+        var cols = "*,80," + string.Join(",", plan.Stages.Select(_ => "120"));
+        var table = new StackPanel { Spacing = 6 };
+        table.Children.Add(Columns(cols, [T("Stigma", 11, Tok.Muted), T("Ton niveau", 11, Tok.Muted),
+            .. plan.Stages.Select(x => T(x.From is { } d ? $"Le {d:dd/MM} · {x.Budget}" : $"Maintenant · {x.Budget}", 11, Tok.Muted))]));
+        foreach (var g in plan.Stages[0].Levels.Select(x => x.Stigma))
+        {
+            var cells = new List<Control> { WithIcon(SkillIcon(g.Skill), T(g.Skill.Name, 13, g.Skill.Acquired ? null : Tok.Muted)), T($"{g.Skill.Level}", 13, Tok.Muted, mono: true) };
+            var previous = g.Skill.Level;
+            foreach (var level in plan.Stages.Select(x => x.Levels.First(l => l.Stigma.Skill.Id == g.Skill.Id)))
+            {
+                cells.Add(T(level.Level > previous ? $"→ {level.Level}{(level.BeyondTarget ? " *" : "")}" : "—", 13, level.Level > previous ? level.BeyondTarget ? Tok.Info : Tok.Good : Tok.Muted, mono: true));
+                previous = level.Level;
+            }
+            var name = g.Skill.Name;
+            table.Children.Add(Clickable(Columns(cols, [.. cells]), () => update(st => st.Skill = name), hover: Tok.Hover));
+        }
+        panel.Children.Add(table);
+
+        var last = plan.Stages[^1];
+        var notes = new List<string> { "Le nombre à côté de chaque date est le total de fragments dont tu disposes ce jour-là." };
+        if (plan.Stages.Any(x => x.Levels.Any(l => l.BeyondTarget))) notes.Add("* au-delà du niveau visé : un bonus, à faire seulement une fois les autres montés.");
+        if (last.Levels.Any(l => !l.Stigma.Skill.Acquired && l.Level > l.Stigma.Skill.Level)) notes.Add("Nom grisé : stigma à obtenir d'abord.");
+        if (last.Left > 0) notes.Add($"Il te restera {Fmt.Plural(last.Left, "fragment")}.");
+        panel.Children.Add(T(string.Join(" ", notes), 11, Tok.Muted, wrap: true));
+        return Card(panel, "Fragments des boutiques : quoi monter");
     }
 
     // ----- Spécialisations : lesquelles équiper, sort par sort -----

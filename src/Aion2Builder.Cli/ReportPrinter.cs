@@ -1,10 +1,11 @@
 using Aion2Builder.Analysis;
 using Aion2Builder.GameData;
+using Aion2Builder.Model;
 
 namespace Aion2Builder.Cli;
 
 /// <summary>Affichage console d'un rapport de conseils.</summary>
-sealed class ReportPrinter(GameDatabase db)
+sealed class ReportPrinter(GameDatabase db, PlayerInputs inputs)
 {
     public void Print(AdviceReport r)
     {
@@ -127,6 +128,11 @@ sealed class ReportPrinter(GameDatabase db)
                 $"   {(s.Recommended ? (s.Skill.Equipped ? "garder " : "mettre ") : "retirer")} {s.Skill.Name,-36} niv. {s.Skill.Level,2} → {s.Target,-2} {s.Role}");
         if (r.Skills.NextShards.Count > 0)
             Console.WriteLine("  Prochains fragments : " + string.Join(" · ", r.Skills.NextShards.Select(x => $"{x.Stigma.Skill.Name} {x.From} → {x.To} ({x.Shards})")));
+        if (db.Settings.Stigmas.ShardShops.Count > 0)
+            foreach (var stage in ShardPlanner.Plan(db, r.Skills, inputs, DateOnly.FromDateTime(DateTime.Today)).Stages)
+                Console.WriteLine($"  Fragments des boutiques, {(stage.From is { } from ? $"le {from:dd/MM}" : "maintenant")} ({stage.Budget}) : " +
+                                  string.Join(" · ", stage.Levels.Where(x => x.Level > x.Stigma.Skill.Level).Select(x => $"{x.Stigma.Skill.Name} {x.Stigma.Skill.Level} → {x.Level}{(x.BeyondTarget ? "*" : "")}")) +
+                                  (stage.Left > 0 ? $" · reste {stage.Left}" : ""));
 
         if (r.Profile.Play is { } play)
         {
